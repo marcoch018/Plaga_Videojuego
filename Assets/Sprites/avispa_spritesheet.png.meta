@@ -1,0 +1,1126 @@
+fileFormatVersion: 2
+guid: 8fe9d172311a2e24d974817ed8c9269e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: avispa_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 1297
+        width: 142
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd07831221e41364f9cdfd8152d0a988
+      internalID: 391244699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1297
+        width: 185
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 696c7a105bd3b3e4d96d8ec6e04e904f
+      internalID: 83954820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1297
+        width: 198
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25dba503884424d4a808d1008895ff69
+      internalID: -1469492616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1299
+        width: 185
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b8d85334e457cc459d87c87ce449ac5
+      internalID: -190996809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 1302
+        width: 142
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f60e4282e8d5c0840a7a541f4251cee9
+      internalID: -1762260367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1302
+        width: 92
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c5fab1f08fb004448cf774f95d93b95
+      internalID: -1622074707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 1301
+        width: 78
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36f1e4df4c376714abb7a79c9d253c78
+      internalID: -1242165280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 1298
+        width: 90
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86fba7248682f1c458d4056f5eb8abd6
+      internalID: -1312382332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1050
+        width: 151
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ce42cb7ff3e8b40890825ecb7ca08a
+      internalID: -124895145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 1048
+        width: 154
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0edf374e98ad334882f4f7c18f42689
+      internalID: 616726352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1050
+        width: 153
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3e40c4578207048b2c4ac7b7ff3e4b
+      internalID: -913807214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1054
+        width: 154
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b54f7cc58453da4593ba99fe58e2e44
+      internalID: 1437574972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 1059
+        width: 151
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 865f12e6fc6467547ae44c6c52db324e
+      internalID: -1402038039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 1061
+        width: 136
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db90565f4db9e94ba216116d491013a
+      internalID: -166145713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 1060
+        width: 133
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d6cfd50e64c0448959e7fdf3340b1b
+      internalID: 1025221053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 1055
+        width: 136
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43b34da27e362d0408d0a042fc3dc60a
+      internalID: -1623120268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 788
+        width: 160
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d06a6f73773b4bd409cebbfa75bdd1f1
+      internalID: 665166857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 789
+        width: 150
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69f1c175cf2e854b87cc49eda5e1973
+      internalID: -540491461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 787
+        width: 141
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eaf63c25684e1f4792418f7bac86c5c
+      internalID: -1159981918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 809
+        width: 132
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7bb05143bd208c47b61463324e0fe2a
+      internalID: -650725072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 795
+        width: 134
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79708604a990f184eb22d63c5d05f2ef
+      internalID: -915121486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 791
+        width: 149
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be8e31281fccac344b6727309fd17da3
+      internalID: -445362445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 531
+        width: 142
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e41a94c0b79ff74d8720a86b35308a8
+      internalID: -1162370878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 535
+        width: 176
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85b34da2c722f53438ace1f1a7e8e340
+      internalID: -55973199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 542
+        width: 140
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa67f01c500fdb64781df8b94f2a90ab
+      internalID: 1049188065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 543
+        width: 143
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a025e4bd791ede947bf320d517669dee
+      internalID: -1675308129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_26
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 543
+        width: 130
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499279c5483ad7c4c8df52f78b6cf097
+      internalID: 1309030308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_27
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 542
+        width: 151
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f958a3c0b3bd9df4bb70d6cefe405bec
+      internalID: -1158140168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_28
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 535
+        width: 149
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7659e40d0ae38554187c0e43c17d4587
+      internalID: 1678876378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_29
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 531
+        width: 70
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0efaf82dafe1f0847a94a8f3a4d340d9
+      internalID: 970321211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_30
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 275
+        width: 186
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a58f0435056453d428de113bdac437c6
+      internalID: 393307349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_31
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 271
+        width: 159
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33d4c6fe93ec51e428575acac939369c
+      internalID: -1838666920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_32
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 272
+        width: 105
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de304e11fe373e443ad2d3823787b8c9
+      internalID: -813384486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_33
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 256
+        width: 167
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09adaf78e50e374caf814a553ac3594
+      internalID: -348819938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_34
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 256
+        width: 170
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92ab980f8534e2c40a8f82e10d3983ca
+      internalID: -1910442011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_35
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 266
+        width: 158
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 546d6f99e3d566b4885a661545bebced
+      internalID: 864612395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_36
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 265
+        width: 149
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d0dfed5a1144db4397a60281c105fb7
+      internalID: -887602404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_37
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 265
+        width: 131
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b77192da630b31643a6a50d5bb76bbee
+      internalID: 682744165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_38
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 19
+        width: 134
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f129cb51e15a764faf61b520491acc2
+      internalID: 1469489127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_39
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 19
+        width: 134
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf054494dc0f3947ab7a231c3692613
+      internalID: -971804975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_40
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 30
+        width: 123
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f04ec3316ad97040bc48dbbf72a8976
+      internalID: -1939063442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_41
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 30
+        width: 123
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94edad60c7ebfbe499485e225a2f3267
+      internalID: 1391621657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_42
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 26
+        width: 170
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c01955d9333e5a48ad50458b6abca1f
+      internalID: -795373816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_43
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 26
+        width: 170
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cb418c0d2d49084289a730ae341a22e
+      internalID: -500329243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_44
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 23
+        width: 174
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a98009aca8ce4224a8e0d65925ff6b8f
+      internalID: 481633304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: avispa_spritesheet_45
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 17
+        width: 220
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7744ca0257ff9064dbf9dce4018bbdcb
+      internalID: 1654282255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      avispa_spritesheet_0: 391244699
+      avispa_spritesheet_1: 83954820
+      avispa_spritesheet_10: -913807214
+      avispa_spritesheet_11: 1437574972
+      avispa_spritesheet_12: -1402038039
+      avispa_spritesheet_13: -166145713
+      avispa_spritesheet_14: 1025221053
+      avispa_spritesheet_15: -1623120268
+      avispa_spritesheet_16: 665166857
+      avispa_spritesheet_17: -540491461
+      avispa_spritesheet_18: -1159981918
+      avispa_spritesheet_19: -650725072
+      avispa_spritesheet_2: -1469492616
+      avispa_spritesheet_20: -915121486
+      avispa_spritesheet_21: -445362445
+      avispa_spritesheet_22: -1162370878
+      avispa_spritesheet_23: -55973199
+      avispa_spritesheet_24: 1049188065
+      avispa_spritesheet_25: -1675308129
+      avispa_spritesheet_26: 1309030308
+      avispa_spritesheet_27: -1158140168
+      avispa_spritesheet_28: 1678876378
+      avispa_spritesheet_29: 970321211
+      avispa_spritesheet_3: -190996809
+      avispa_spritesheet_30: 393307349
+      avispa_spritesheet_31: -1838666920
+      avispa_spritesheet_32: -813384486
+      avispa_spritesheet_33: -348819938
+      avispa_spritesheet_34: -1910442011
+      avispa_spritesheet_35: 864612395
+      avispa_spritesheet_36: -887602404
+      avispa_spritesheet_37: 682744165
+      avispa_spritesheet_38: 1469489127
+      avispa_spritesheet_39: -971804975
+      avispa_spritesheet_4: -1762260367
+      avispa_spritesheet_40: -1939063442
+      avispa_spritesheet_41: 1391621657
+      avispa_spritesheet_42: -795373816
+      avispa_spritesheet_43: -500329243
+      avispa_spritesheet_44: 481633304
+      avispa_spritesheet_45: 1654282255
+      avispa_spritesheet_5: -1622074707
+      avispa_spritesheet_6: -1242165280
+      avispa_spritesheet_7: -1312382332
+      avispa_spritesheet_8: -124895145
+      avispa_spritesheet_9: 616726352
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -31,6 +31,13 @@ public class Proyectil : MonoBehaviour
         {
             enemigo.RecibirDano(dano);
             Destroy(gameObject);
+            return;
+        }
+
+        if (otro.TryGetComponent(out MovimientoAvispa avispa))
+        {
+            avispa.RecibirDano(dano);
+            Destroy(gameObject);
         }
     }
 }

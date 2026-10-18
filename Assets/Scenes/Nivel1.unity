@@ -35698,7 +35698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
+  prefabEnemigo: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
   intervaloSpawn: 2
   tiempoInicial: 1
 --- !u!1 &1965854631

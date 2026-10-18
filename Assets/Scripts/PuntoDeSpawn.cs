@@ -9,7 +9,8 @@ public class PuntoDeSpawn : MonoBehaviour
 
     void Start()
     {
-        if (prefabEnemigo) InvokeRepeating(nameof(Spawnear), tiempoInicial, intervaloSpawn);
+        if (!prefabEnemigo) return;
+        InvokeRepeating(nameof(Spawnear), tiempoInicial, intervaloSpawn);
     }
 
     void Update()

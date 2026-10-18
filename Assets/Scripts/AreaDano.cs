@@ -6,6 +6,7 @@ public class AreaDano : MonoBehaviour
 {
     float dano, intervalo, duracion, proximo;
     readonly HashSet<MovimientoEnemigo> dentro = new();
+    readonly HashSet<MovimientoAvispa> avispasDentro = new();
 
     public void Configurar(float d, float i, float dur, float radio)
     {
@@ -24,7 +25,20 @@ public class AreaDano : MonoBehaviour
         var copia = new List<MovimientoEnemigo>(dentro);
         foreach (var e in copia)
             if (e) e.RecibirDano(dano);
+
+        var copiaAvispas = new List<MovimientoAvispa>(avispasDentro);
+        foreach (var avispa in copiaAvispas)
+            if (avispa) avispa.RecibirDano(dano);
     }
-    void OnTriggerEnter2D(Collider2D o) { if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Add(e); }
-    void OnTriggerExit2D(Collider2D o)  { if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Remove(e); }
+    void OnTriggerEnter2D(Collider2D o)
+    {
+        if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Add(e);
+        if (o.TryGetComponent(out MovimientoAvispa avispa)) avispasDentro.Add(avispa);
+    }
+
+    void OnTriggerExit2D(Collider2D o)
+    {
+        if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Remove(e);
+        if (o.TryGetComponent(out MovimientoAvispa avispa)) avispasDentro.Remove(avispa);
+    }
 }
