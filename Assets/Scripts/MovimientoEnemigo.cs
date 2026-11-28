@@ -2,7 +2,7 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(Collider2D))]
-public class MovimientoEnemigo : MonoBehaviour
+public class MovimientoEnemigo : MonoBehaviour, IDanable
 {
     public enum BehaviorMode { Seeking, Wandering, Combined }
 
@@ -21,8 +21,8 @@ public class MovimientoEnemigo : MonoBehaviour
     public float wanderJitter = 4f;
 
     [Header("Vida")]
-    public float vidaMaxima = 100f;
-    public float vida = 100f;
+    public float vidaMaxima = 45f;
+    public float vida = 45f;
 
     [Header("Ataque al jugador")]
     public float danoAlJugador = 10f;
@@ -32,12 +32,17 @@ public class MovimientoEnemigo : MonoBehaviour
     public Color colorDano = Color.red;
     public float tiempoFlash = 0.1f;
 
+    [Header("Recompensas (XP)")]
+    public GameObject prefabBiomaterial;
+    public int xpOtorgada = 10;
+
     Rigidbody2D rb;
     SpriteRenderer sr;
     Vector2 velocity;
     float wanderAngle;
     float flashTimer;
     float proximoDanoPermitido;
+    bool estaMuerto;
 
     void Awake()
     {
@@ -52,6 +57,7 @@ public class MovimientoEnemigo : MonoBehaviour
         col.isTrigger = false;
 
         wanderAngle = Random.Range(0f, 360f);
+        vida = vidaMaxima;
     }
 
     void Start()
@@ -97,16 +103,38 @@ public class MovimientoEnemigo : MonoBehaviour
 
     public void RecibirDano(float cantidad)
     {
-        if (cantidad <= 0f) return;
+        if (estaMuerto || cantidad <= 0f) return;
         vida = Mathf.Max(0f, vida - cantidad);
         sr.color = colorDano;
         flashTimer = tiempoFlash;
+        AudioManager.Instancia?.PlayImpacto();
 
         if (vida <= 0f)
         {
-            HUDManager.Instancia?.AddBaja();
-            Destroy(gameObject);
+            Morir();
         }
+    }
+
+    void Morir()
+    {
+        if (estaMuerto) return;
+        estaMuerto = true;
+
+        AudioManager.Instancia?.PlayMuerteInsecto();
+        HUDManager.Instancia?.AddBaja();
+
+        if (prefabBiomaterial != null)
+        {
+            var drop = Instantiate(prefabBiomaterial, transform.position, Quaternion.identity);
+            var itemXP = drop.GetComponent<BiomaterialXP>();
+            if (itemXP != null) itemXP.xp = xpOtorgada;
+        }
+        else
+        {
+            ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
+        }
+
+        Destroy(gameObject);
     }
 
     void OnCollisionStay2D(Collision2D col)

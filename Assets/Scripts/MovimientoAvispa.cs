@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(Collider2D))]
-public class MovimientoAvispa : MonoBehaviour
+public class MovimientoAvispa : MonoBehaviour, IDanable
 {
     [Header("Patrulla")]
     public float velocidadPatrulla = 3f;
@@ -21,14 +21,18 @@ public class MovimientoAvispa : MonoBehaviour
     public GameObject prefabProyectil;
 
     [Header("Vida")]
-    public float vidaMaxima = 80f;
-    public float vida = 80f;
+    public float vidaMaxima = 40f;
+    public float vida = 40f;
     public float danoAlJugador = 8f;
     public float cooldownDano = 0.8f;
 
     [Header("Feedback")]
     public Color colorDano = Color.red;
     public float tiempoFlash = 0.1f;
+
+    [Header("Recompensas (XP)")]
+    public GameObject prefabBiomaterial;
+    public int xpOtorgada = 25;
 
     Rigidbody2D rb;
     SpriteRenderer sr;
@@ -40,6 +44,7 @@ public class MovimientoAvispa : MonoBehaviour
     float proximoDanoPermitido;
     float flashTimer;
     bool atacando;
+    bool estaMuerta;
 
     void Awake()
     {
@@ -151,7 +156,7 @@ public class MovimientoAvispa : MonoBehaviour
         if (objetivoRb != null)
         {
             float tiempoVuelo = Vector2.Distance(transform.position, posicionObjetivo) /
-                                Mathf.Max(0.01f, velocidadProyectil);
+                                 Mathf.Max(0.01f, velocidadProyectil);
             posicionObjetivo += objetivoRb.velocity * tiempoVuelo * multiplicadorPrediccion;
         }
 
@@ -215,16 +220,38 @@ public class MovimientoAvispa : MonoBehaviour
 
     public void RecibirDano(float cantidad)
     {
-        if (cantidad <= 0f) return;
+        if (estaMuerta || cantidad <= 0f) return;
         vida = Mathf.Max(0f, vida - cantidad);
         sr.color = colorDano;
         flashTimer = tiempoFlash;
+        AudioManager.Instancia?.PlayImpacto();
 
         if (vida <= 0f)
         {
-            HUDManager.Instancia?.AddBaja();
-            Destroy(gameObject);
+            Morir();
         }
+    }
+
+    void Morir()
+    {
+        if (estaMuerta) return;
+        estaMuerta = true;
+
+        AudioManager.Instancia?.PlayMuerteInsecto();
+        HUDManager.Instancia?.AddBaja();
+
+        if (prefabBiomaterial != null)
+        {
+            var drop = Instantiate(prefabBiomaterial, transform.position, Quaternion.identity);
+            var itemXP = drop.GetComponent<BiomaterialXP>();
+            if (itemXP != null) itemXP.xp = xpOtorgada;
+        }
+        else
+        {
+            ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
+        }
+
+        Destroy(gameObject);
     }
 
     void OnCollisionStay2D(Collision2D col)

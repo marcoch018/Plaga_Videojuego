@@ -7,6 +7,9 @@ public class MovimientoJugador : MonoBehaviour
     public float velocidad = 5f;
     public float suavizado = 0.1f;
 
+    [Header("Modificadores de Mejora (HU-09)")]
+    public float multiplicadorVelocidad = 1f;
+
     Rigidbody2D rb;
     Vector2 input, velocidadActual;
 
@@ -25,7 +28,8 @@ public class MovimientoJugador : MonoBehaviour
 
     void FixedUpdate()
     {
-        velocidadActual = Vector2.Lerp(velocidadActual, input * velocidad, suavizado);
+        float velocidadFinal = velocidad * multiplicadorVelocidad;
+        velocidadActual = Vector2.Lerp(velocidadActual, input * velocidadFinal, suavizado);
         rb.velocity = velocidadActual;
     }
 }

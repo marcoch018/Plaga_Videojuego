@@ -103,7 +103,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 773266649
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 29f80102f77f9f941af9af4037e1c4d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 5225449250094842394}
   - component: {fileID: 1078356101308315657}
   - component: {fileID: 1274566624683181772}
+  - component: {fileID: -399516423071554728}
+  - component: {fileID: 2924448449058077442}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -194,7 +196,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1889736019
-  m_SortingLayer: 2
+  m_SortingLayer: 0
   m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: 83d80f5854a05134ba52fe9cb3b600e1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -293,6 +295,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   velocidad: 5
   suavizado: 0.1
+  multiplicadorVelocidad: 1
 --- !u!114 &1078356101308315657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,6 +310,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vidaMaxima: 100
   vida: 100
+  multiplicadorDefensa: 1
+  escudoActivo: 0
 --- !u!114 &1274566624683181772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,6 +328,7 @@ MonoBehaviour:
   prefabArea: {fileID: 0}
   armaHolder: {fileID: 0}
   srArma: {fileID: 0}
+  srJugador: {fileID: 0}
   sprites: []
   nombres:
   - PISTOLA
@@ -330,38 +336,90 @@ MonoBehaviour:
   - RIFLE
   - LANZALLAMAS
   cadencias:
-  - 0.3
-  - 0.8
-  - 0.6
-  - 0.15
+  - 0.18
+  - 0.65
+  - 0.1
+  - 0.08
   danos:
-  - 25
-  - 15
-  - 20
-  - 8
-  velocidades:
-  - 15
-  - 12
+  - 40
   - 18
-  - 10
+  - 22
+  - 12
+  velocidades:
+  - 18
+  - 15
+  - 24
+  - 12
   vidas:
-  - 3
-  - 1.5
-  - 3
-  - 0.6
+  - 2.5
+  - 1.2
+  - 2.5
+  - 0.5
   proyectilesPorDisparo: 01000000080000000100000001000000
   dispersiones:
   - 0
-  - 40
+  - 35
+  - 3.5
   - 0
-  - 0
-  balasPorRafaga: 01000000010000000300000001000000
+  balasPorRafaga: 01000000010000000100000001000000
   intervaloRafaga: 0.05
+  capacidades: 12000000080000002800000050000000
+  tiemposRecarga:
+  - 0.5
+  - 0.8
+  - 0.9
+  - 1
   offsetCanon:
   - 0.45
   - 0.85
   - 1.1
   - 0.95
+  offsetManoDerecha: 1.5
+  offsetManoIzquierda: -1.5
+  offsetY: 5.5
+  retrocesosPorArma:
+  - 0.2
+  - 0.45
+  - 0.12
+  - 0.04
+  multiplicadorDano: 1
+  multiplicadorCadencia: 1
+  multiplicadorAlcance: 1
+--- !u!114 &-399516423071554728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728827366044921028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7dc7cedcd5dbae4abd3e16ebd6d4fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabGranada: {fileID: 1624302080867766779, guid: 0c51bd4df3cd10d47a6f09dc825b5f16, type: 3}
+  cooldown: 6
+  teclaAlternativa: 103
+--- !u!114 &2924448449058077442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728827366044921028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1abc49169cad0a4298d60c3d5b6b986, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  habilitarCuracionPasiva: 1
+  curacionPorSegundo: 1
+  intervaloCuracion: 1
+  habilitarEscudo: 1
+  teclaEscudo: 101
+  cooldownEscudo: 15
+  duracionEscudo: 5
+  efectoVisualEscudo: {fileID: 0}
 --- !u!1 &6379689514608246806
 GameObject:
   m_ObjectHideFlags: 0

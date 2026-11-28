@@ -171,8 +171,11 @@ MonoBehaviour:
   wanderDistance: 3
   wanderRadius: 1
   wanderJitter: 40
-  vidaMaxima: 100
-  vida: 100
+  vidaMaxima: 45
+  vida: 45
   danoAlJugador: 10
+  cooldownDano: 0.8
   colorDano: {r: 1, g: 0, b: 0, a: 1}
   tiempoFlash: 0.1
+  prefabBiomaterial: {fileID: 886101784000829371, guid: 3dad63dd6ae002a42ae1c17aec85c426, type: 3}
+  xpOtorgada: 10

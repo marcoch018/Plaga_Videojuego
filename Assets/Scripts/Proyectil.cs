@@ -8,9 +8,11 @@ public class Proyectil : MonoBehaviour
     public float dano = 25f;
     public float tiempoVida = 3f;
 
+    Rigidbody2D rb;
+
     void Awake()
     {
-        var rb = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.freezeRotation = true;
@@ -21,22 +23,27 @@ public class Proyectil : MonoBehaviour
 
     void Start()
     {
-        GetComponent<Rigidbody2D>().velocity = transform.right * velocidad;
+        if (rb != null) rb.velocity = transform.right * velocidad;
         Destroy(gameObject, tiempoVida);
     }
 
     void OnTriggerEnter2D(Collider2D otro)
     {
-        if (otro.TryGetComponent(out MovimientoEnemigo enemigo))
+        if (otro.CompareTag("Player")) return;
+
+        var danable = otro.GetComponentInParent<IDanable>();
+        if (danable == null) danable = otro.GetComponentInChildren<IDanable>();
+
+        if (danable != null)
         {
-            enemigo.RecibirDano(dano);
+            danable.RecibirDano(dano);
             Destroy(gameObject);
             return;
         }
 
-        if (otro.TryGetComponent(out MovimientoAvispa avispa))
+        // Si colisiona con un obstáculo o muro sólido que no sea trigger
+        if (!otro.isTrigger)
         {
-            avispa.RecibirDano(dano);
             Destroy(gameObject);
         }
     }

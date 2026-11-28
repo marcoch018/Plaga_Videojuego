@@ -5,8 +5,7 @@ using UnityEngine;
 public class AreaDano : MonoBehaviour
 {
     float dano, intervalo, duracion, proximo;
-    readonly HashSet<MovimientoEnemigo> dentro = new();
-    readonly HashSet<MovimientoAvispa> avispasDentro = new();
+    readonly HashSet<IDanable> dentro = new HashSet<IDanable>();
 
     public void Configurar(float d, float i, float dur, float radio)
     {
@@ -22,23 +21,40 @@ public class AreaDano : MonoBehaviour
         if (Time.time < proximo) return;
         proximo = Time.time + intervalo;
 
-        var copia = new List<MovimientoEnemigo>(dentro);
-        foreach (var e in copia)
-            if (e) e.RecibirDano(dano);
+        // Limpiar referencias destruidas
+        dentro.RemoveWhere(item => item == null || (item is Object obj && obj == null));
 
-        var copiaAvispas = new List<MovimientoAvispa>(avispasDentro);
-        foreach (var avispa in copiaAvispas)
-            if (avispa) avispa.RecibirDano(dano);
+        var copia = new List<IDanable>(dentro);
+        foreach (var e in copia)
+        {
+            if (e != null && !(e is Object o && o == null))
+            {
+                e.RecibirDano(dano);
+            }
+        }
     }
+
     void OnTriggerEnter2D(Collider2D o)
     {
-        if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Add(e);
-        if (o.TryGetComponent(out MovimientoAvispa avispa)) avispasDentro.Add(avispa);
+        if (o.CompareTag("Player")) return;
+
+        var danable = o.GetComponentInParent<IDanable>();
+        if (danable == null) danable = o.GetComponentInChildren<IDanable>();
+
+        if (danable != null)
+        {
+            dentro.Add(danable);
+        }
     }
 
     void OnTriggerExit2D(Collider2D o)
     {
-        if (o.TryGetComponent(out MovimientoEnemigo e)) dentro.Remove(e);
-        if (o.TryGetComponent(out MovimientoAvispa avispa)) avispasDentro.Remove(avispa);
+        var danable = o.GetComponentInParent<IDanable>();
+        if (danable == null) danable = o.GetComponentInChildren<IDanable>();
+
+        if (danable != null)
+        {
+            dentro.Remove(danable);
+        }
     }
 }
