@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4218044136601341800}
   - component: {fileID: 1781381930890034379}
   - component: {fileID: 6174307786665268721}
+  - component: {fileID: 7214951334862821734}
   m_Layer: 0
   m_Name: Enemigo
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.12227436, y: 0.12227436, z: 0.12227436}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -146,9 +147,9 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.05436908, y: 0}
+  m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 3.499069
+  m_Radius: 1
 --- !u!114 &6174307786665268721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,3 +180,37 @@ MonoBehaviour:
   tiempoFlash: 0.1
   prefabBiomaterial: {fileID: 886101784000829371, guid: 3dad63dd6ae002a42ae1c17aec85c426, type: 3}
   xpOtorgada: 10
+--- !u!114 &7214951334862821734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307598127817128187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06e6e8e844c894181c32a0461a5a01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clips:
+  - nombre: Caminar
+    frames:
+    - {fileID: 536470786, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: -928525326, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: -1355005858, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: -158659420, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: -608327416, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    fps: 10
+    loop: 0
+  - nombre: Muerte
+    frames:
+    - {fileID: -1695731482, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: 328970544, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: -1401258636, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: 478907489, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: 1932984586, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    - {fileID: 917623971, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
+    fps: 12
+    loop: 0
+  clipInicial: Caminar
+  frameInicialAleatorio: 1
