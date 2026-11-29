@@ -72,6 +72,7 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
 
     void Update()
     {
+        if (estaMuerto) return;
         if (GameManager.Instancia != null && GameManager.Instancia.juegoTerminado) return;
         if (goal == null) return;
 
@@ -134,7 +135,20 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
             ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
         }
 
-        Destroy(gameObject);
+        velocity = Vector2.zero;
+        rb.simulated = false;       // sin colisión ni movimiento
+        sr.color = Color.white;     // quita el tinte rojo del golpe
+
+        var anim = GetComponent<SpriteAnimador>();
+        if (anim != null)
+        {
+            anim.Reproducir("Muerte", true);
+            Destroy(gameObject, 0.6f);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     void OnCollisionStay2D(Collision2D col)
