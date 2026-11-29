@@ -201,7 +201,7 @@ MonoBehaviour:
     - {fileID: -158659420, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
     - {fileID: -608327416, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
     fps: 10
-    loop: 0
+    loop: 1
   - nombre: Muerte
     frames:
     - {fileID: -1695731482, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
