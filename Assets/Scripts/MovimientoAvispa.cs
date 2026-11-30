@@ -45,11 +45,13 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
     float flashTimer;
     bool atacando;
     bool estaMuerta;
+    SpriteAnimador animador; 
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        animador = GetComponent<SpriteAnimador>();
         rb.gravityScale = 0f;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.freezeRotation = true;
@@ -66,6 +68,8 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
 
     void Update()
     {
+        if (estaMuerta) return;
+
         if (GameManager.Instancia != null && GameManager.Instancia.juegoTerminado)
         {
             velocidad = Vector2.zero;
@@ -251,7 +255,19 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
             ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
         }
 
-        Destroy(gameObject);
+        velocidad = Vector2.zero;
+        rb.simulated = false;       // sin colisión ni movimiento
+        sr.color = Color.white;     // quita el tinte rojo del golpe
+
+        if (animador != null)
+        {
+            animador.Reproducir("Muerte", true);
+            Destroy(gameObject, 0.8f);   // 8 frames ÷ 12 fps ≈ 0.67 s
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     void OnCollisionStay2D(Collision2D col)

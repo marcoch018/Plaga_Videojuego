@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7847205149901222846}
   - component: {fileID: 7847205149901222847}
   - component: {fileID: 7847205149901222848}
+  - component: {fileID: 3767724645615357061}
   m_Layer: 0
   m_Name: EnemigoAvispa
   m_TagString: Untagged
@@ -180,3 +181,51 @@ MonoBehaviour:
   tiempoFlash: 0.1
   prefabBiomaterial: {fileID: 886101784000829371, guid: 3dad63dd6ae002a42ae1c17aec85c426, type: 3}
   xpOtorgada: 25
+--- !u!114 &3767724645615357061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9106451816178586556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06e6e8e844c894181c32a0461a5a01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clips:
+  - nombre: Volar
+    frames:
+    - {fileID: -124895145, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: 616726352, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -913807214, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: 1437574972, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -1402038039, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -166145713, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: 1025221053, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -1623120268, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    fps: 14
+    loop: 1
+  - nombre: Atacar
+    frames:
+    - {fileID: 665166857, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -540491461, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -1159981918, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -650725072, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -915121486, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -445362445, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    fps: 12
+    loop: 0
+  - nombre: Muerte
+    frames:
+    - {fileID: -1838666920, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -813384486, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -348819938, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -1910442011, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: 864612395, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: -887602404, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    - {fileID: 682744165, guid: 8fe9d172311a2e24d974817ed8c9269e, type: 3}
+    fps: 12
+    loop: 0
+  clipInicial: Volar
+  frameInicialAleatorio: 1

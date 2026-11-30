@@ -39,6 +39,7 @@ public class VidaJugador : MonoBehaviour
 
         if (vida <= 0f)
         {
+            GetComponent<AnimadorJugador>()?.ReproducirMuerte();   // NUEVA
             HUDManager.Instancia?.MostrarDanoFatal();
             GameManager.Instancia?.GameOver();
         }
