@@ -15578,6 +15578,7 @@ GameObject:
   - component: {fileID: 922913490}
   - component: {fileID: 922913492}
   - component: {fileID: 922913491}
+  - component: {fileID: 922913493}
   m_Layer: 0
   m_Name: NidoBiomasa_04
   m_TagString: Untagged
@@ -15671,6 +15672,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &922913493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922913489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabEnemigo: {fileID: 4404749007284194271, guid: ddcfaf37eadc063408c80be3a21bb965, type: 3}
+  intervaloSpawn: 2
+  tiempoInicial: 1
+  habilitarEscalado: 1
+  intervaloMinimo: 0.35
+  tiempoEntreEscalados: 20
+  porcentajeEscalado: 0.15
 --- !u!1 &935254903
 GameObject:
   m_ObjectHideFlags: 0
@@ -17745,18 +17765,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b2f6c5d78512342b660dce92a329ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vidaMaxima: 650
-  vida: 650
-  velocidadBase: 2
-  velocidadEmbestida: 6
-  danoPorContacto: 20
+  vidaMaxima: 3800
+  vida: 3800
+  velocidadBase: 3.1
+  velocidadEmbestida: 9.5
+  danoPorContacto: 26
   prefabEsbirroLarva: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
   prefabEsbirroAvispa: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
-  esbirrosPorInvocacion: 3
-  intervaloInvocacion: 12
+  esbirrosPorInvocacion: 4
+  intervaloInvocacion: 7.5
   prefabProyectil: {fileID: 100100001, guid: 6a3d9f1c2b4e567890abcdef12345678, type: 3}
-  proyectilesRadial: 8
-  cadenciaAtaqueDistancia: 5
+  proyectilesRadial: 12
+  cadenciaAtaqueDistancia: 3.1
   contenedorBarraJefe: {fileID: 93346127}
   barraVidaRelleno: {fileID: 95105687}
   textoNombreJefe: {fileID: 2103652329}
@@ -32725,6 +32745,7 @@ GameObject:
   - component: {fileID: 1780689152}
   - component: {fileID: 1780689154}
   - component: {fileID: 1780689153}
+  - component: {fileID: 1780689155}
   m_Layer: 0
   m_Name: NidoBiomasa_01
   m_TagString: Untagged
@@ -32818,6 +32839,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1780689155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780689151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabEnemigo: {fileID: 4404749007284194271, guid: ddcfaf37eadc063408c80be3a21bb965, type: 3}
+  intervaloSpawn: 2
+  tiempoInicial: 1
+  habilitarEscalado: 1
+  intervaloMinimo: 0.35
+  tiempoEntreEscalados: 20
+  porcentajeEscalado: 0.15
 --- !u!1 &1791060882
 GameObject:
   m_ObjectHideFlags: 0

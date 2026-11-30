@@ -35,13 +35,18 @@ public class ProyectilAvispa : MonoBehaviour
     {
         var vida = otro.GetComponentInParent<VidaJugador>();
         if (vida == null) vida = otro.GetComponentInChildren<VidaJugador>();
-        if (vida == null)
+
+        if (vida != null)
         {
-            if (!otro.isTrigger && !otro.CompareTag("Enemy")) Destroy(gameObject);
+            vida.RecibirDano(dano);
+            Destroy(gameObject);
             return;
         }
 
-        vida.RecibirDano(dano);
-        Destroy(gameObject);
+        // Si choca con un muro sólido que no sea trigger ni otro enemigo (IDanable)
+        if (!otro.isTrigger && otro.GetComponentInParent<IDanable>() == null)
+        {
+            Destroy(gameObject);
+        }
     }
 }

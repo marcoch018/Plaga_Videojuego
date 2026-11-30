@@ -1,0 +1,1170 @@
+fileFormatVersion: 2
+guid: f275f3d6830372c4e8cf632cc6e4a947
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: escarabajo_f1_00
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 864
+        width: 149
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81ebe627e749b350800000000000000
+      internalID: 6032932233955500431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_01
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 866
+        width: 143
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437dc81be85bfb6c0800000000000000
+      internalID: -4125379109179304140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_02
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 864
+        width: 135
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40070721fac0fdf50800000000000000
+      internalID: 6908254299477798916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_03
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 864
+        width: 142
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5cac67b46bc9080800000000000000
+      internalID: -9179261505256110643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_04
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 866
+        width: 133
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05cd460f70f17f610800000000000000
+      internalID: 1654825507040320592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_05
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 866
+        width: 134
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9549b203e5ff2a20800000000000000
+      internalID: 3039918628850451870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f1_06
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 980
+        width: 51
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63df457c485073a60800000000000000
+      internalID: 7653592159577505078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f2_00
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 714
+        width: 168
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe93d311aeb43b1d0800000000000000
+      internalID: -3336239430267749905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f2_01
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 715
+        width: 171
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600bc7f64afab0510800000000000000
+      internalID: 1516498820320243718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f2_02
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 713
+        width: 147
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd904d5b3c5fe9af0800000000000000
+      internalID: -387602296989283876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f2_03
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 713
+        width: 158
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9c1089c83919040800000000000000
+      internalID: 4652662122105391566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f2_04
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 714
+        width: 152
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc3649d61e6828f0800000000000000
+      internalID: -565080708821402443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f3_00
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 686
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5349d482359d690800000000000000
+      internalID: -7576933465508792925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f4_00
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 568
+        width: 162
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d9dd2fe31e18370800000000000000
+      internalID: 8323181246836219175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f4_01
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 566
+        width: 156
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b174c04662e919c0800000000000000
+      internalID: -3955881868867112524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f4_02
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 567
+        width: 155
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b7f5f2f2197f440800000000000000
+      internalID: 4969600345670908736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f4_03
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 566
+        width: 153
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e819d4bb20dd0cb80800000000000000
+      internalID: -8376452303107026546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f4_04
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 565
+        width: 155
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90ce43246e0006b0800000000000000
+      internalID: -5332246135554785121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_00
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 408
+        width: 147
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a411406510709330800000000000000
+      internalID: 3715592929692161188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_01
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 409
+        width: 142
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ad23358c32bc040800000000000000
+      internalID: 4668864781995924006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_02
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 408
+        width: 151
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9853afaf30b12dc50800000000000000
+      internalID: 6688438100508161417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_03
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 407
+        width: 155
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770295b0b98c5e6e0800000000000000
+      internalID: -1808819107083509641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_04
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 408
+        width: 170
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d04395642583aec0800000000000000
+      internalID: -3556852889323093801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_05
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 407
+        width: 155
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28231de01c35aa60800000000000000
+      internalID: 7684614382572218411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f5_06
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 407
+        width: 147
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d29e20e40d99340800000000000000
+      internalID: 4871153505452764512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_00
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 257
+        width: 156
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7afd0a01135fe00800000000000000
+      internalID: 1077821633313351584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_01
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 258
+        width: 154
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487d872387789af30800000000000000
+      internalID: 4587346645766166404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_02
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 257
+        width: 176
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7005c24717d3720800000000000000
+      internalID: 2827540884832126921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_03
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 257
+        width: 183
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7ae3d369ee57c20800000000000000
+      internalID: 3203729038983997377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_04
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 245
+        width: 199
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc238b9d00529060800000000000000
+      internalID: 6958712393614699728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_05
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 244
+        width: 186
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e11c75ebe6f7bb70800000000000000
+      internalID: 8914865480431047136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_06
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 244
+        width: 205
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9f102a81c1a8360800000000000000
+      internalID: 7172576248663767480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f6_07
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 245
+        width: 191
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3314db870bbc0750800000000000000
+      internalID: 6272594022105355070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_00
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 133
+        width: 219
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d56b2f98b4ba920800000000000000
+      internalID: 3002576632427208078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_01
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 135
+        width: 200
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921e4264e9a2ecf90800000000000000
+      internalID: -6931555917206593239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_02
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 212
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99944af487df93700800000000000000
+      internalID: 520725925112072601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_03
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 133
+        width: 171
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f452361ecd89428d0800000000000000
+      internalID: -2872002587913935537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_04
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 131
+        width: 188
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5fe625bcf9e7050800000000000000
+      internalID: 5800249065709958573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_05
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 124
+        width: 214
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9b6c28858ac61b0800000000000000
+      internalID: -5661965533406905863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f7_06
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 125
+        width: 237
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415360c12de690d60800000000000000
+      internalID: 7856932873616897300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f8_00
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 124
+        width: 145
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28b14f0f0cb839a0800000000000000
+      internalID: -6253041309737437137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_00
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 22
+        width: 171
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5944c7204a0b1df00800000000000000
+      internalID: 1139886399164269717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_01
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 22
+        width: 164
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947bd636c0d3720f0800000000000000
+      internalID: -1141876857098094775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_02
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 22
+        width: 170
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab051ac236d12bf0800000000000000
+      internalID: -350763782331102296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_03
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 21
+        width: 186
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d974396074dfc780800000000000000
+      internalID: -8660469979143702058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_04
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 22
+        width: 212
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5962c803e1b8a70800000000000000
+      internalID: 8830184688248591776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_05
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 18
+        width: 221
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25fbdb46a426f2a0800000000000000
+      internalID: -6704130698638527187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escarabajo_f9_06
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 18
+        width: 200
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468a0975d29c186d0800000000000000
+      internalID: -2989887481017489308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      escarabajo_f1_00: 6032932233955500431
+      escarabajo_f1_01: -4125379109179304140
+      escarabajo_f1_02: 6908254299477798916
+      escarabajo_f1_03: -9179261505256110643
+      escarabajo_f1_04: 1654825507040320592
+      escarabajo_f1_05: 3039918628850451870
+      escarabajo_f1_06: 7653592159577505078
+      escarabajo_f2_00: -3336239430267749905
+      escarabajo_f2_01: 1516498820320243718
+      escarabajo_f2_02: -387602296989283876
+      escarabajo_f2_03: 4652662122105391566
+      escarabajo_f2_04: -565080708821402443
+      escarabajo_f3_00: -7576933465508792925
+      escarabajo_f4_00: 8323181246836219175
+      escarabajo_f4_01: -3955881868867112524
+      escarabajo_f4_02: 4969600345670908736
+      escarabajo_f4_03: -8376452303107026546
+      escarabajo_f4_04: -5332246135554785121
+      escarabajo_f5_00: 3715592929692161188
+      escarabajo_f5_01: 4668864781995924006
+      escarabajo_f5_02: 6688438100508161417
+      escarabajo_f5_03: -1808819107083509641
+      escarabajo_f5_04: -3556852889323093801
+      escarabajo_f5_05: 7684614382572218411
+      escarabajo_f5_06: 4871153505452764512
+      escarabajo_f6_00: 1077821633313351584
+      escarabajo_f6_01: 4587346645766166404
+      escarabajo_f6_02: 2827540884832126921
+      escarabajo_f6_03: 3203729038983997377
+      escarabajo_f6_04: 6958712393614699728
+      escarabajo_f6_05: 8914865480431047136
+      escarabajo_f6_06: 7172576248663767480
+      escarabajo_f6_07: 6272594022105355070
+      escarabajo_f7_00: 3002576632427208078
+      escarabajo_f7_01: -6931555917206593239
+      escarabajo_f7_02: 520725925112072601
+      escarabajo_f7_03: -2872002587913935537
+      escarabajo_f7_04: 5800249065709958573
+      escarabajo_f7_05: -5661965533406905863
+      escarabajo_f7_06: 7856932873616897300
+      escarabajo_f8_00: -6253041309737437137
+      escarabajo_f9_00: 1139886399164269717
+      escarabajo_f9_01: -1141876857098094775
+      escarabajo_f9_02: -350763782331102296
+      escarabajo_f9_03: -8660469979143702058
+      escarabajo_f9_04: 8830184688248591776
+      escarabajo_f9_05: -6704130698638527187
+      escarabajo_f9_06: -2989887481017489308
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

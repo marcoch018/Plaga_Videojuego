@@ -162,25 +162,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b7e1d2c9a3f4567890abcde12345678, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadPatrulla: 3
+  velocidadPatrulla: 3.4
   distanciaWaypoint: 0.35
   radioDeteccion: 8
   radioPerdida: 12
   distanciaAtaque: 5
   toleranciaDistanciaAtaque: 0.35
-  cadenciaDisparo: 1.2
-  velocidadProyectil: 10
-  danoProyectil: 12
+  cadenciaDisparo: 2.1
+  velocidadProyectil: 12.5
+  danoProyectil: 16
   multiplicadorPrediccion: 1
   prefabProyectil: {fileID: 100100001, guid: 6a3d9f1c2b4e567890abcdef12345678, type: 3}
-  vidaMaxima: 40
-  vida: 40
+  vidaMaxima: 95
+  vida: 95
   danoAlJugador: 8
   cooldownDano: 0.8
   colorDano: {r: 1, g: 0, b: 0, a: 1}
   tiempoFlash: 0.1
   prefabBiomaterial: {fileID: 886101784000829371, guid: 3dad63dd6ae002a42ae1c17aec85c426, type: 3}
-  xpOtorgada: 25
+  xpOtorgada: 22
 --- !u!114 &3767724645615357061
 MonoBehaviour:
   m_ObjectHideFlags: 0

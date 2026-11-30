@@ -636,12 +636,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
-  intervaloSpawn: 6
+  intervaloSpawn: 4.32
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &82036004
 GameObject:
   m_ObjectHideFlags: 0
@@ -872,12 +872,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
-  intervaloSpawn: 6
+  intervaloSpawn: 4.32
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &159495014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1120,9 +1120,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 183282012}
+  textoTitulo: {fileID: 0}
+  textoEpilogo: {fileID: 0}
   textoTiempoSobrevivido: {fileID: 1309937815}
   textoBajasTotales: {fileID: 2141236698}
   textoNivelAlcanzado: {fileID: 733815555}
+  textoBiomaterialTotal: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnReiniciar: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!114 &183282010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5114,12 +5120,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
-  intervaloSpawn: 6
+  intervaloSpawn: 4.32
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &372807035
 GameObject:
   m_ObjectHideFlags: 0
@@ -5830,6 +5836,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 453222462}
+  btnReintentar: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!114 &453222460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10133,6 +10142,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 0}
+  btnReintentar: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!4 &717470710
 Transform:
   m_ObjectHideFlags: 0
@@ -34802,6 +34814,10 @@ MonoBehaviour:
   barraXP: {fileID: 1649092904}
   indicadorDano: {fileID: 1878616622}
   iconoArma: {fileID: 904208089}
+  textoObjetivoMision: {fileID: 0}
+  bannerTransmision: {fileID: 0}
+  textoTransmisionTitulo: {fileID: 0}
+  textoTransmisionCuerpo: {fileID: 0}
   colorVidaAlta: {r: 0.55, g: 0.8, b: 0.35, a: 1}
   colorVidaMedia: {r: 0.95, g: 0.72, b: 0.2, a: 1}
   colorVidaBaja: {r: 0.85, g: 0.2, b: 0.15, a: 1}
@@ -39755,12 +39771,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 9106451816178586556, guid: 90529cb97ec36fd4db3db0f13f7b3a2f, type: 3}
-  intervaloSpawn: 6
+  intervaloSpawn: 4.32
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &2141236695
 GameObject:
   m_ObjectHideFlags: 0

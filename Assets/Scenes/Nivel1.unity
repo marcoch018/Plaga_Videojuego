@@ -7183,12 +7183,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &237180630
 GameObject:
   m_ObjectHideFlags: 0
@@ -10915,12 +10915,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &703858920
 GameObject:
   m_ObjectHideFlags: 0
@@ -38953,13 +38953,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  prefabEnemigo: {fileID: 4404749007284194271, guid: ddcfaf37eadc063408c80be3a21bb965, type: 3}
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &1296416259
 GameObject:
   m_ObjectHideFlags: 0
@@ -40515,12 +40515,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &1499804060
 GameObject:
   m_ObjectHideFlags: 0
@@ -41111,12 +41111,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &1593450158
 GameObject:
   m_ObjectHideFlags: 0
@@ -42678,13 +42678,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  prefabEnemigo: {fileID: 4404749007284194271, guid: ddcfaf37eadc063408c80be3a21bb965, type: 3}
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &1958923161
 GameObject:
   m_ObjectHideFlags: 0
@@ -42805,12 +42805,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &2009713024
 GameObject:
   m_ObjectHideFlags: 0
@@ -43173,13 +43173,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144cdbfda0d802544859cc586cc8278a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabEnemigo: {fileID: 307598127817128187, guid: 1c5e4878155c15b4bb39397b7f9067d8, type: 3}
-  intervaloSpawn: 2
+  prefabEnemigo: {fileID: 4404749007284194271, guid: ddcfaf37eadc063408c80be3a21bb965, type: 3}
+  intervaloSpawn: 2.6
   tiempoInicial: 1
   habilitarEscalado: 1
   intervaloMinimo: 0.35
   tiempoEntreEscalados: 20
-  porcentajeEscalado: 0.15
+  porcentajeEscalado: 0.2
 --- !u!1 &2087730287
 GameObject:
   m_ObjectHideFlags: 0
