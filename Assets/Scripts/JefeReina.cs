@@ -6,7 +6,7 @@ using TMPro;
 /// <summary>
 /// Jefe Final: La Reina Mutante (HU-14).
 /// Posee patrulla/persecución activa, embestida pesada, ráfaga de aguijones radiales,
-/// invocación de enjambres menores y Fase 2 (Furia) por debajo del 40% de vida.
+/// invocación de enjambres menores, Fase 2 (Furia) y transiciones completas de SpriteAnimador.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(Collider2D))]
 public class JefeReina : MonoBehaviour, IDanable
@@ -48,6 +48,7 @@ public class JefeReina : MonoBehaviour, IDanable
     float proximoAtaqueDistancia;
     float proximaEmbestida;
     float flashTimer;
+    float bloqueoAnimacionHasta;
     bool embistiendo;
     bool faseFuria;
     bool derrotada;
@@ -170,12 +171,17 @@ public class JefeReina : MonoBehaviour, IDanable
             {
                 velocidadActual = Vector2.zero;
             }
+
+            if (animador != null && Time.time >= bloqueoAnimacionHasta)
+            {
+                animador.Reproducir(velocidadActual.sqrMagnitude > 0.05f ? "Caminar" : "Idle");
+            }
         }
     }
 
     void FixedUpdate()
     {
-        if (rb != null)
+        if (rb != null && rb.simulated)
         {
             rb.velocity = velocidadActual;
         }
@@ -186,12 +192,14 @@ public class JefeReina : MonoBehaviour, IDanable
         embistiendo = true;
         velocidadActual = Vector2.zero;
         if (sr != null) sr.color = new Color(1f, 0.85f, 0.2f);
+        if (animador != null) animador.Reproducir("Idle", true);
         AudioManager.Instancia?.PlayRugidoReina();
 
         yield return new WaitForSeconds(0.65f);
 
         if (derrotada) yield break;
         if (sr != null) sr.color = colorBase;
+        if (animador != null) animador.Reproducir("Embestida", true);
 
         Vector2 dirEmbestida = jugador != null
             ? ((Vector2)(jugador.position - transform.position)).normalized
@@ -204,10 +212,17 @@ public class JefeReina : MonoBehaviour, IDanable
 
         velocidadActual = Vector2.zero;
         embistiendo = false;
+        if (!derrotada && animador != null) animador.Reproducir("Caminar");
     }
 
     void InvocarEnjambre()
     {
+        if (animador != null)
+        {
+            animador.Reproducir("Ataque", true);
+            bloqueoAnimacionHasta = Time.time + 0.65f;
+        }
+
         for (int i = 0; i < esbirrosPorInvocacion; i++)
         {
             Vector2 offset = Random.insideUnitCircle.normalized * 2.2f;
@@ -226,6 +241,12 @@ public class JefeReina : MonoBehaviour, IDanable
     void DispararRafagaRadial()
     {
         if (prefabProyectil == null) return;
+
+        if (animador != null)
+        {
+            animador.Reproducir("Ataque", true);
+            bloqueoAnimacionHasta = Time.time + 0.65f;
+        }
 
         int cantidad = faseFuria ? proyectilesRadial + 4 : proyectilesRadial;
         float pasoAngulo = 360f / cantidad;
@@ -253,8 +274,13 @@ public class JefeReina : MonoBehaviour, IDanable
         if (!faseFuria && vida <= vidaMaxima * 0.40f)
         {
             faseFuria = true;
-            colorBase = new Color(1f, 0.35f, 0.35f, 1f);
+            colorBase = new Color(1f, 0.45f, 0.45f, 1f);
             if (textoNombreJefe != null) textoNombreJefe.text = "LA REINA MUTANTE [FURIA]";
+            if (animador != null)
+            {
+                animador.Reproducir("Furia", true);
+                bloqueoAnimacionHasta = Time.time + 0.9f;
+            }
             AudioManager.Instancia?.PlayRugidoReina();
             ScreenShake.Instancia?.Sacudir(0.6f);
             HUDManager.Instancia?.MostrarTransmision("¡ALERTA BIOLÓGICA!", "La Reina ha entrado en estado de furia. ¡Extremen precauciones!", 4f);
@@ -262,7 +288,7 @@ public class JefeReina : MonoBehaviour, IDanable
 
         if (vida <= 0f)
         {
-            Morir();
+            StartCoroutine(RutinaMuerte());
         }
     }
 
@@ -274,11 +300,15 @@ public class JefeReina : MonoBehaviour, IDanable
         }
     }
 
-    void Morir()
+    IEnumerator RutinaMuerte()
     {
-        if (derrotada) return;
+        if (derrotada) yield break;
         derrotada = true;
         velocidadActual = Vector2.zero;
+
+        if (rb != null) rb.simulated = false;
+        var col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = false;
 
         if (contenedorBarraJefe != null) contenedorBarraJefe.SetActive(false);
         HUDManager.Instancia?.AddBaja();
@@ -310,6 +340,13 @@ public class JefeReina : MonoBehaviour, IDanable
         else
         {
             ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
+        }
+
+        if (sr != null) sr.color = Color.white;
+        if (animador != null)
+        {
+            animador.Reproducir("Muerte", true);
+            yield return new WaitForSeconds(1.05f);
         }
 
         GuardadoPersistente.Instancia?.RegistrarPartida(true);

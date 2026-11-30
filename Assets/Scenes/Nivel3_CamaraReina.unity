@@ -2899,7 +2899,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -2952,7 +2952,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -17725,6 +17725,7 @@ GameObject:
   - component: {fileID: 1140977524}
   - component: {fileID: 1140977523}
   - component: {fileID: 1140977522}
+  - component: {fileID: 1140977527}
   m_Layer: 0
   m_Name: JefeReina
   m_TagString: Untagged
@@ -17864,8 +17865,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -682666503, guid: ab5b64308a73d91478a8744e92156e5a, type: 3}
-  m_Color: {r: 0.95, g: 0.2, b: 0.2, a: 1}
+  m_Sprite: {fileID: -6817269091732173233, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -17890,6 +17891,92 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1140977527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140977521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06e6e8e844c894181c32a0461a5a01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clips:
+  - nombre: Idle
+    frames:
+    - {fileID: -2499062011774028568, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -8412637753529691281, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 7195835588815127066, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8607068566059257729, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -6532400352517700867, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 7860947466680643581, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 629139298757141465, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 10
+    loop: 1
+  - nombre: Caminar
+    frames:
+    - {fileID: -6817269091732173233, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 6417701520838769737, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -7107124223691642380, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 4996309365828884413, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 1472150910259905787, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 3016263603503663695, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 1545328519115738622, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 11
+    loop: 1
+  - nombre: Embestida
+    frames:
+    - {fileID: 8585859596529395670, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -1945032870127864791, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 3059281283171993830, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -6566507208469270229, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -263049606401597745, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 2129820536409506622, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 1230817763132339678, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 14
+    loop: 1
+  - nombre: Ataque
+    frames:
+    - {fileID: 6244193921551390185, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -7826843085912131021, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -5038789878074015978, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 2031451269218857749, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 4676502558044551005, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8434753829851953108, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 3123174359828499410, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 12
+    loop: 0
+  - nombre: Furia
+    frames:
+    - {fileID: -5172329541984182780, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 3353025913083976693, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 5004057238274235338, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 7678919376198649573, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 2141762212603864725, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8034832680530705559, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8778229497544779618, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -5306086631570210900, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -6344784646805329979, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 12
+    loop: 0
+  - nombre: Muerte
+    frames:
+    - {fileID: -1731325415989181405, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -5857708271784030664, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -511557449446740254, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -4370371763136629983, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -5671900466892365466, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: -2782767097119759557, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 3953252811746205384, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 9059472927815160860, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8902529940923724777, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    - {fileID: 8123063632421044617, guid: 6754f24bbb7fa344d9f28a6c51ab7cd7, type: 3}
+    fps: 10
+    loop: 0
+  clipInicial: Caminar
+  frameInicialAleatorio: 0
 --- !u!1 &1143491598
 GameObject:
   m_ObjectHideFlags: 0
