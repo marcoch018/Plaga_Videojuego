@@ -58,6 +58,10 @@ public class AudioManager : MonoBehaviour
         clipsGenerados["LevelUp"] = GenerarSonidoFanfarria(0.45f);
         clipsGenerados["DanoJugador"] = GenerarSonidoGolpe(0.22f);
         clipsGenerados["Escudo"] = GenerarSonidoEscudo(0.35f);
+        clipsGenerados["Alerta"] = GenerarSonidoAlerta(0.55f);
+        clipsGenerados["Victoria"] = GenerarSonidoVictoria(1.1f);
+        clipsGenerados["Transicion"] = GenerarSonidoTransicion(0.40f);
+        clipsGenerados["RugidoReina"] = GenerarSonidoRugidoReina(0.85f);
     }
 
     public void PlayDisparo(int arma)
@@ -80,6 +84,10 @@ public class AudioManager : MonoBehaviour
     public void PlayLevelUp() => ReproducirClip("LevelUp", volumenUI);
     public void PlayDanoJugador() => ReproducirClip("DanoJugador", 0.85f);
     public void PlayEscudo() => ReproducirClip("Escudo", 0.75f);
+    public void PlayAlerta() => ReproducirClip("Alerta", volumenUI);
+    public void PlayVictoria() => ReproducirClip("Victoria", 1.0f);
+    public void PlayTransicion() => ReproducirClip("Transicion", volumenUI);
+    public void PlayRugidoReina() => ReproducirClip("RugidoReina", 1.0f);
 
     void ReproducirClip(string nombre, float volRelativo)
     {
@@ -289,6 +297,93 @@ public class AudioManager : MonoBehaviour
         }
 
         var clip = AudioClip.Create("SFX_Escudo", totalSamples, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    AudioClip GenerarSonidoAlerta(float duracion)
+    {
+        int sampleRate = 44100;
+        int totalSamples = (int)(sampleRate * duracion);
+        float[] samples = new float[totalSamples];
+
+        for (int i = 0; i < totalSamples; i++)
+        {
+            float t = (float)i / totalSamples;
+            float freq = (Mathf.Sin(t * 30f) > 0f) ? 880f : 660f;
+            float envolvente = Mathf.Clamp01((1f - t) * 1.5f);
+            float onda = Mathf.Sin(2f * Mathf.PI * freq * (i / (float)sampleRate));
+            samples[i] = onda * envolvente * 0.7f;
+        }
+
+        var clip = AudioClip.Create("SFX_Alerta", totalSamples, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    AudioClip GenerarSonidoVictoria(float duracion)
+    {
+        int sampleRate = 44100;
+        int totalSamples = (int)(sampleRate * duracion);
+        float[] samples = new float[totalSamples];
+
+        float[] notas = { 523.25f, 659.25f, 783.99f, 1046.50f, 1318.51f }; // Do, Mi, Sol, Do alto, Mi alto
+        int totalNotas = notas.Length;
+        int samplesPorNota = totalSamples / totalNotas;
+
+        for (int i = 0; i < totalSamples; i++)
+        {
+            int idx = Mathf.Min(i / samplesPorNota, totalNotas - 1);
+            float freq = notas[idx];
+            float tNota = (float)(i % samplesPorNota) / samplesPorNota;
+            float env = Mathf.Pow(1f - tNota, 1.4f);
+            float onda1 = Mathf.Sin(2f * Mathf.PI * freq * (i / (float)sampleRate));
+            float onda2 = Mathf.Sin(2f * Mathf.PI * (freq * 1.5f) * (i / (float)sampleRate)) * 0.35f;
+            samples[i] = (onda1 + onda2) * env * 0.75f;
+        }
+
+        var clip = AudioClip.Create("SFX_Victoria", totalSamples, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    AudioClip GenerarSonidoTransicion(float duracion)
+    {
+        int sampleRate = 44100;
+        int totalSamples = (int)(sampleRate * duracion);
+        float[] samples = new float[totalSamples];
+
+        for (int i = 0; i < totalSamples; i++)
+        {
+            float t = (float)i / totalSamples;
+            float freq = Mathf.Lerp(150f, 950f, t * t);
+            float envolvente = Mathf.Sin(t * Mathf.PI);
+            float ruido = (Random.value * 2f - 1f) * 0.25f;
+            samples[i] = (Mathf.Sin(2f * Mathf.PI * freq * (i / (float)sampleRate)) * 0.7f + ruido) * envolvente;
+        }
+
+        var clip = AudioClip.Create("SFX_Transicion", totalSamples, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    AudioClip GenerarSonidoRugidoReina(float duracion)
+    {
+        int sampleRate = 44100;
+        int totalSamples = (int)(sampleRate * duracion);
+        float[] samples = new float[totalSamples];
+
+        for (int i = 0; i < totalSamples; i++)
+        {
+            float t = (float)i / totalSamples;
+            float pitchMod = Mathf.Sin(t * 18f) * 40f;
+            float freq = Mathf.Lerp(140f, 60f, t) + pitchMod;
+            float crunch = (Random.value * 2f - 1f) * 0.75f;
+            float env = Mathf.Pow(1f - t, 1.3f) * Mathf.Clamp01(t * 10f);
+            samples[i] = (Mathf.Sin(2f * Mathf.PI * freq * (i / (float)sampleRate)) * 0.6f + crunch * 0.4f) * env;
+        }
+
+        var clip = AudioClip.Create("SFX_RugidoReina", totalSamples, 1, sampleRate, false);
         clip.SetData(samples, 0);
         return clip;
     }

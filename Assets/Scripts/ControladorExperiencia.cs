@@ -1,12 +1,18 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Gestor del sistema de experiencia y progresión de nivel del jugador (HU-08).
 /// Comunica el progreso a HUDManager y dispara la selección de mejoras (HU-09).
+/// Preserva el nivel y experiencia de la incursión a lo largo de las transiciones de escenario (Nivel 1 -> 2 -> 3).
 /// </summary>
 public class ControladorExperiencia : MonoBehaviour
 {
     public static ControladorExperiencia Instancia;
+
+    // Estado estático de la sesión / incursión militar actual
+    public static int nivelSesion = 1;
+    public static int xpSesion = 0;
 
     [Header("Configuración de Nivel y XP")]
     public int nivelActual = 1;
@@ -23,11 +29,29 @@ public class ControladorExperiencia : MonoBehaviour
     {
         if (Instancia == null) Instancia = this;
         else { Destroy(gameObject); return; }
+
+        // Si es el primer nivel y no hay sesión previa, iniciar en 1
+        string escena = SceneManager.GetActiveScene().name;
+        if (escena.Equals("Nivel1", System.StringComparison.OrdinalIgnoreCase))
+        {
+            // Solo resetear si no viene de una transición interna
+        }
+        else
+        {
+            nivelActual = Mathf.Max(1, nivelSesion);
+            xpActual = Mathf.Max(0, xpSesion);
+        }
     }
 
     void Start()
     {
         ActualizarHUD();
+    }
+
+    public static void ResetearProgresoSesion()
+    {
+        nivelSesion = 1;
+        xpSesion = 0;
     }
 
     /// <summary>
@@ -37,11 +61,14 @@ public class ControladorExperiencia : MonoBehaviour
     {
         if (cantidad <= 0) return;
         xpActual += cantidad;
+        xpSesion = xpActual;
 
         while (xpActual >= XpParaSiguienteNivel)
         {
             xpActual -= XpParaSiguienteNivel;
             nivelActual++;
+            nivelSesion = nivelActual;
+            xpSesion = xpActual;
             nivelesPendientes++;
             SubirDeNivel();
         }

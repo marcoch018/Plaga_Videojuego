@@ -23,10 +23,18 @@ public class DatosMejora
 /// <summary>
 /// Gestor central de selección y aplicación de mejoras al subir de nivel (HU-09 / RF-04).
 /// Pausa el combate (Time.timeScale = 0), selecciona 3 opciones aleatorias y aplica las estadísticas.
+/// Mantiene las mejoras acumuladas a través de la transición entre escenarios (Nivel 1 -> 2 -> 3).
 /// </summary>
 public class GestorMejoras : MonoBehaviour
 {
     public static GestorMejoras Instancia;
+
+    // Mejoras acumuladas durante la incursión actual
+    public static float danoAcumuladoSesion = 0f;
+    public static float velocidadAcumuladaSesion = 0f;
+    public static float vidaMaxAcumuladaSesion = 0f;
+    public static float alcanceAcumuladoSesion = 0f;
+    public static float cadenciaAcumuladaSesion = 0f;
 
     [Header("Referencias de Jugador")]
     public DisparoJugador disparoJugador;
@@ -54,6 +62,16 @@ public class GestorMejoras : MonoBehaviour
     void Start()
     {
         BuscarReferenciasJugador();
+        AplicarMejorasAcumuladasSesion();
+    }
+
+    public static void ResetearProgresoSesion()
+    {
+        danoAcumuladoSesion = 0f;
+        velocidadAcumuladaSesion = 0f;
+        vidaMaxAcumuladaSesion = 0f;
+        alcanceAcumuladoSesion = 0f;
+        cadenciaAcumuladaSesion = 0f;
     }
 
     void BuscarReferenciasJugador()
@@ -64,6 +82,26 @@ public class GestorMejoras : MonoBehaviour
             if (disparoJugador == null) disparoJugador = jugador.GetComponentInChildren<DisparoJugador>();
             if (movimientoJugador == null) movimientoJugador = jugador.GetComponentInChildren<MovimientoJugador>();
             if (vidaJugador == null) vidaJugador = jugador.GetComponentInChildren<VidaJugador>();
+        }
+    }
+
+    void AplicarMejorasAcumuladasSesion()
+    {
+        if (disparoJugador != null)
+        {
+            disparoJugador.multiplicadorDano += danoAcumuladoSesion;
+            disparoJugador.multiplicadorAlcance += alcanceAcumuladoSesion;
+            disparoJugador.multiplicadorCadencia += cadenciaAcumuladaSesion;
+        }
+
+        if (movimientoJugador != null)
+        {
+            movimientoJugador.multiplicadorVelocidad += velocidadAcumuladaSesion;
+        }
+
+        if (vidaJugador != null && vidaMaxAcumuladaSesion > 0f)
+        {
+            vidaJugador.AumentarVidaMaxima(vidaMaxAcumuladaSesion, true);
         }
     }
 
@@ -183,18 +221,23 @@ public class GestorMejoras : MonoBehaviour
         switch (mejora.tipo)
         {
             case TipoMejora.Dano:
+                danoAcumuladoSesion += mejora.valorPorcentaje;
                 if (disparoJugador != null) disparoJugador.multiplicadorDano += mejora.valorPorcentaje;
                 break;
             case TipoMejora.VelocidadMovimiento:
+                velocidadAcumuladaSesion += mejora.valorPorcentaje;
                 if (movimientoJugador != null) movimientoJugador.multiplicadorVelocidad += mejora.valorPorcentaje;
                 break;
             case TipoMejora.VidaMaxima:
+                vidaMaxAcumuladaSesion += mejora.valorPorcentaje;
                 if (vidaJugador != null) vidaJugador.AumentarVidaMaxima(mejora.valorPorcentaje, true);
                 break;
             case TipoMejora.Alcance:
+                alcanceAcumuladoSesion += mejora.valorPorcentaje;
                 if (disparoJugador != null) disparoJugador.multiplicadorAlcance += mejora.valorPorcentaje;
                 break;
             case TipoMejora.Cadencia:
+                cadenciaAcumuladaSesion += mejora.valorPorcentaje;
                 if (disparoJugador != null) disparoJugador.multiplicadorCadencia += mejora.valorPorcentaje;
                 break;
         }

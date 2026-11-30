@@ -60,6 +60,33 @@ public class DisparoJugador : MonoBehaviour
 
     void Awake()
     {
+        // Auto-asignación de referencias si no fueron asignadas en el Inspector o Prefab
+        if (armaHolder == null)
+        {
+            armaHolder = transform.Find("ArmaHolder");
+            if (armaHolder == null)
+            {
+                foreach (Transform child in transform)
+                {
+                    if (child.name.ToLower().Contains("arma"))
+                    {
+                        armaHolder = child;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (srJugador == null)
+        {
+            srJugador = GetComponent<SpriteRenderer>();
+        }
+
+        if (srArma == null && armaHolder != null)
+        {
+            srArma = armaHolder.GetComponentInChildren<SpriteRenderer>();
+        }
+
         // Asegurar que el rifle sea continuo sin ráfagas
         if (balasPorRafaga != null && balasPorRafaga.Length > 2)
         {
@@ -71,6 +98,13 @@ public class DisparoJugador : MonoBehaviour
 
     void Update()
     {
+        // Si armaHolder sigue sin asignarse, intentar recuperarlo o salir para evitar excepción
+        if (armaHolder == null)
+        {
+            armaHolder = transform.Find("ArmaHolder");
+            if (armaHolder == null) return;
+        }
+
         // Cambio de arma
         if (Input.GetKeyDown(KeyCode.Alpha1)) Equipar(0);
         if (Input.GetKeyDown(KeyCode.Alpha2)) Equipar(1);
@@ -95,14 +129,17 @@ public class DisparoJugador : MonoBehaviour
         }
 
         // Apuntado y orientación
-        Vector3 raton = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        Vector3 raton = cam.ScreenToWorldPoint(Input.mousePosition);
         raton.z = 0f;
         Vector2 dir = (raton - armaHolder.position).normalized;
         float angulo = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         bool mirandoIzquierda = dir.x < 0f;
 
         armaHolder.rotation = Quaternion.Euler(0f, 0f, angulo);
-        srArma.flipY = mirandoIzquierda;
+        if (srArma != null) srArma.flipY = mirandoIzquierda;
 
         if (srJugador != null) srJugador.flipX = mirandoIzquierda;
 
@@ -163,7 +200,11 @@ public class DisparoJugador : MonoBehaviour
     {
         armaActiva = i;
         recargando = false;
-        if (sprites != null && i < sprites.Length) srArma.sprite = sprites[i];
+        if (srArma == null && armaHolder != null)
+        {
+            srArma = armaHolder.GetComponentInChildren<SpriteRenderer>();
+        }
+        if (sprites != null && i < sprites.Length && srArma != null) srArma.sprite = sprites[i];
 
         municion = CapacidadActual;
         HUDManager.Instancia?.SetArma(nombres[i]);
@@ -220,6 +261,7 @@ public class DisparoJugador : MonoBehaviour
 
     void DispararUno(Vector2 dir, float factorVelocidad = 1f)
     {
+        if (prefabProyectil == null) return;
         Vector3 pos = ObtenerBocaCanon();
         float angulo = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         var go = Instantiate(prefabProyectil, pos, Quaternion.Euler(0f, 0f, angulo));
@@ -242,11 +284,17 @@ public class DisparoJugador : MonoBehaviour
         if (a != null) a.Configurar(danos[armaActiva] * multiplicadorDano, 0.05f, 0.16f, 2.2f);
     }
 
-    Vector3 ObtenerBocaCanon() => armaHolder.position + armaHolder.right * offsetCanon[armaActiva];
+    Vector3 ObtenerBocaCanon()
+    {
+        if (armaHolder == null) return transform.position;
+        return armaHolder.position + armaHolder.right * offsetCanon[armaActiva];
+    }
 
     Vector2 DireccionRaton()
     {
-        Vector3 raton = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        if (armaHolder == null) return transform.right;
+        Camera cam = Camera.main;
+        Vector3 raton = cam != null ? cam.ScreenToWorldPoint(Input.mousePosition) : Vector3.zero;
         raton.z = 0f;
         return ((Vector2)(raton - armaHolder.position)).normalized;
     }

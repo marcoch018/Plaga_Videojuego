@@ -5,29 +5,29 @@ using TMPro;
 
 /// <summary>
 /// Jefe Final: La Reina Mutante (HU-14).
-/// Posee patrones de embestida pesada, ráfaga de aguijones radiales e invocación de enjambres menores.
-/// Al ser derrotada, desata la pantalla de Victoria (HU-16).
+/// Posee patrulla/persecución activa, embestida pesada, ráfaga de aguijones radiales,
+/// invocación de enjambres menores y Fase 2 (Furia) por debajo del 40% de vida.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(Collider2D))]
 public class JefeReina : MonoBehaviour, IDanable
 {
     [Header("Estadísticas del Jefe")]
-    public float vidaMaxima = 600f;
-    public float vida = 600f;
-    public float velocidadBase = 2f;
-    public float velocidadEmbestida = 6f;
+    public float vidaMaxima = 650f;
+    public float vida = 650f;
+    public float velocidadBase = 2.6f;
+    public float velocidadEmbestida = 7.5f;
     public float danoPorContacto = 20f;
 
     [Header("Invocación de Enjambre")]
     public GameObject prefabEsbirroLarva;
     public GameObject prefabEsbirroAvispa;
     public int esbirrosPorInvocacion = 3;
-    public float intervaloInvocacion = 12f;
+    public float intervaloInvocacion = 10f;
 
     [Header("Ataque de Aguijones / Esporas")]
     public GameObject prefabProyectil;
     public int proyectilesRadial = 8;
-    public float cadenciaAtaqueDistancia = 5f;
+    public float cadenciaAtaqueDistancia = 4.2f;
 
     [Header("UI Barra de Vida de Jefe")]
     public GameObject contenedorBarraJefe;
@@ -40,99 +40,169 @@ public class JefeReina : MonoBehaviour, IDanable
 
     Rigidbody2D rb;
     SpriteRenderer sr;
+    SpriteAnimador animador;
     Transform jugador;
+
+    Vector2 velocidadActual;
     float proximaInvocacion;
     float proximoAtaqueDistancia;
     float proximaEmbestida;
+    float flashTimer;
     bool embistiendo;
+    bool faseFuria;
     bool derrotada;
+
+    Color colorBase = Color.white;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        animador = GetComponent<SpriteAnimador>();
+
         rb.gravityScale = 0f;
         rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.freezeRotation = true;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.drag = 0f;
+
+        var col = GetComponent<Collider2D>();
+        if (col != null) col.isTrigger = false;
+
         vida = vidaMaxima;
     }
 
     void Start()
     {
-        var p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) jugador = p.transform;
+        jugador = EncontrarJugador();
 
-        proximaInvocacion = Time.time + 6f;
-        proximoAtaqueDistancia = Time.time + 3f;
-        proximaEmbestida = Time.time + 8f;
+        proximaInvocacion = Time.time + 3.5f;
+        proximoAtaqueDistancia = Time.time + 2.5f;
+        proximaEmbestida = Time.time + 6f;
 
         if (contenedorBarraJefe != null) contenedorBarraJefe.SetActive(true);
         if (textoNombreJefe != null) textoNombreJefe.text = "LA REINA MUTANTE";
         ActualizarBarraVida();
+
+        if (animador != null) animador.Reproducir("Caminar");
+    }
+
+    Transform EncontrarJugador()
+    {
+        var p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) return p.transform;
+
+        var mov = FindObjectOfType<MovimientoJugador>();
+        if (mov != null) return mov.transform;
+
+        var vidaJ = FindObjectOfType<VidaJugador>();
+        if (vidaJ != null) return vidaJ.transform;
+
+        return null;
     }
 
     void Update()
     {
         if (derrotada || (GameManager.Instancia != null && GameManager.Instancia.juegoTerminado))
         {
-            rb.velocity = Vector2.zero;
+            velocidadActual = Vector2.zero;
             return;
         }
 
         if (jugador == null)
         {
-            var p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) jugador = p.transform;
-            return;
+            jugador = EncontrarJugador();
+            if (jugador == null)
+            {
+                velocidadActual = Vector2.zero;
+                return;
+            }
         }
 
         // Volteo de sprite según posición del jugador
-        if (sr != null)
+        if (sr != null && Mathf.Abs(jugador.position.x - transform.position.x) > 0.05f)
         {
             sr.flipX = (jugador.position.x < transform.position.x);
+        }
+
+        // Recuperación de flash de daño
+        if (flashTimer > 0f)
+        {
+            flashTimer -= Time.deltaTime;
+            if (sr != null)
+                sr.color = Color.Lerp(colorBase, Color.white, flashTimer / 0.1f);
+        }
+        else if (!embistiendo && sr != null)
+        {
+            sr.color = colorBase;
         }
 
         // Patrón 1: Embestida periódica
         if (Time.time >= proximaEmbestida && !embistiendo)
         {
             StartCoroutine(RutinaEmbestida());
-            proximaEmbestida = Time.time + 10f;
+            proximaEmbestida = Time.time + (faseFuria ? 6.5f : 9f);
         }
 
         // Patrón 2: Invocación de esbirros
         if (Time.time >= proximaInvocacion && !embistiendo)
         {
             InvocarEnjambre();
-            proximaInvocacion = Time.time + intervaloInvocacion;
+            proximaInvocacion = Time.time + (faseFuria ? intervaloInvocacion * 0.75f : intervaloInvocacion);
         }
 
         // Patrón 3: Ráfaga radial de proyectiles
         if (Time.time >= proximoAtaqueDistancia && !embistiendo)
         {
             DispararRafagaRadial();
-            proximoAtaqueDistancia = Time.time + cadenciaAtaqueDistancia;
+            proximoAtaqueDistancia = Time.time + (faseFuria ? cadenciaAtaqueDistancia * 0.7f : cadenciaAtaqueDistancia);
         }
 
+        // Persecución continua cuando no está en medio de una embestida
         if (!embistiendo)
         {
-            Vector2 dir = ((Vector2)(jugador.position - transform.position)).normalized;
-            rb.velocity = dir * velocidadBase;
+            Vector2 diff = (Vector2)(jugador.position - transform.position);
+            if (diff.sqrMagnitude > 0.1f)
+            {
+                float vel = faseFuria ? velocidadBase * 1.35f : velocidadBase;
+                velocidadActual = diff.normalized * vel;
+            }
+            else
+            {
+                velocidadActual = Vector2.zero;
+            }
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (rb != null)
+        {
+            rb.velocity = velocidadActual;
         }
     }
 
     IEnumerator RutinaEmbestida()
     {
         embistiendo = true;
-        rb.velocity = Vector2.zero;
-        sr.color = Color.yellow;
-        yield return new WaitForSeconds(0.8f);
+        velocidadActual = Vector2.zero;
+        if (sr != null) sr.color = new Color(1f, 0.85f, 0.2f);
+        AudioManager.Instancia?.PlayRugidoReina();
 
-        sr.color = Color.white;
-        Vector2 dirEmbestida = ((Vector2)(jugador.position - transform.position)).normalized;
-        rb.velocity = dirEmbestida * velocidadEmbestida;
+        yield return new WaitForSeconds(0.65f);
 
-        yield return new WaitForSeconds(1.2f);
-        rb.velocity = Vector2.zero;
+        if (derrotada) yield break;
+        if (sr != null) sr.color = colorBase;
+
+        Vector2 dirEmbestida = jugador != null
+            ? ((Vector2)(jugador.position - transform.position)).normalized
+            : Vector2.down;
+
+        float velEmb = faseFuria ? velocidadEmbestida * 1.25f : velocidadEmbestida;
+        velocidadActual = dirEmbestida * velEmb;
+
+        yield return new WaitForSeconds(1.1f);
+
+        velocidadActual = Vector2.zero;
         embistiendo = false;
     }
 
@@ -140,11 +210,11 @@ public class JefeReina : MonoBehaviour, IDanable
     {
         for (int i = 0; i < esbirrosPorInvocacion; i++)
         {
-            Vector2 offset = Random.insideUnitCircle.normalized * 2.5f;
+            Vector2 offset = Random.insideUnitCircle.normalized * 2.2f;
             Vector3 pos = transform.position + (Vector3)offset;
             GameObject prefabAEspawnear = (i % 2 == 0 && prefabEsbirroAvispa != null)
                 ? prefabEsbirroAvispa
-                : prefabEsbirroLarva;
+                : (prefabEsbirroLarva != null ? prefabEsbirroLarva : prefabEsbirroAvispa);
 
             if (prefabAEspawnear != null)
             {
@@ -157,14 +227,17 @@ public class JefeReina : MonoBehaviour, IDanable
     {
         if (prefabProyectil == null) return;
 
-        float pasoAngulo = 360f / proyectilesRadial;
-        for (int i = 0; i < proyectilesRadial; i++)
+        int cantidad = faseFuria ? proyectilesRadial + 4 : proyectilesRadial;
+        float pasoAngulo = 360f / cantidad;
+        float offsetInicial = faseFuria ? Random.Range(0f, 30f) : 0f;
+
+        for (int i = 0; i < cantidad; i++)
         {
-            float ang = i * pasoAngulo;
+            float ang = offsetInicial + (i * pasoAngulo);
             Vector2 dir = new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad));
             var proy = Instantiate(prefabProyectil, transform.position, Quaternion.FromToRotation(Vector2.right, dir));
             var pAvispa = proy.GetComponent<ProyectilAvispa>();
-            if (pAvispa != null) pAvispa.Configurar(dir, 8f, 15f);
+            if (pAvispa != null) pAvispa.Configurar(dir, faseFuria ? 9.5f : 7.5f, 15f);
         }
     }
 
@@ -172,7 +245,20 @@ public class JefeReina : MonoBehaviour, IDanable
     {
         if (derrotada || cantidad <= 0f) return;
         vida = Mathf.Max(0f, vida - cantidad);
+        flashTimer = 0.1f;
+        AudioManager.Instancia?.PlayImpacto();
         ActualizarBarraVida();
+
+        // Activar Fase 2 (Furia) al bajar del 40% de vida
+        if (!faseFuria && vida <= vidaMaxima * 0.40f)
+        {
+            faseFuria = true;
+            colorBase = new Color(1f, 0.35f, 0.35f, 1f);
+            if (textoNombreJefe != null) textoNombreJefe.text = "LA REINA MUTANTE [FURIA]";
+            AudioManager.Instancia?.PlayRugidoReina();
+            ScreenShake.Instancia?.Sacudir(0.6f);
+            HUDManager.Instancia?.MostrarTransmision("¡ALERTA BIOLÓGICA!", "La Reina ha entrado en estado de furia. ¡Extremen precauciones!", 4f);
+        }
 
         if (vida <= 0f)
         {
@@ -192,18 +278,33 @@ public class JefeReina : MonoBehaviour, IDanable
     {
         if (derrotada) return;
         derrotada = true;
+        velocidadActual = Vector2.zero;
 
         if (contenedorBarraJefe != null) contenedorBarraJefe.SetActive(false);
         HUDManager.Instancia?.AddBaja();
 
+        AudioManager.Instancia?.PlayRugidoReina();
+        AudioManager.Instancia?.PlayGranada();
+        AudioManager.Instancia?.PlayVictoria();
+        ScreenShake.Instancia?.Sacudir(0.85f);
+
+        foreach (var spawner in FindObjectsOfType<PuntoDeSpawn>())
+            spawner.enabled = false;
+
+        foreach (var e in FindObjectsOfType<MovimientoEnemigo>())
+            e.RecibirDano(999f);
+
+        foreach (var a in FindObjectsOfType<MovimientoAvispa>())
+            a.RecibirDano(999f);
+
         if (prefabBiomaterial != null)
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 8; i++)
             {
-                Vector3 dispersion = transform.position + (Vector3)Random.insideUnitCircle * 1.5f;
+                Vector3 dispersion = transform.position + (Vector3)Random.insideUnitCircle * 2.5f;
                 var drop = Instantiate(prefabBiomaterial, dispersion, Quaternion.identity);
                 var xpItem = drop.GetComponent<BiomaterialXP>();
-                if (xpItem != null) xpItem.xp = xpOtorgada / 5;
+                if (xpItem != null) xpItem.xp = xpOtorgada / 8;
             }
         }
         else
@@ -211,10 +312,8 @@ public class JefeReina : MonoBehaviour, IDanable
             ControladorExperiencia.Instancia?.SumarXP(xpOtorgada);
         }
 
-        // Registrar victoria y desplegar pantalla final de victoria (HU-16)
         GuardadoPersistente.Instancia?.RegistrarPartida(true);
-        VictoriaUI.Instancia?.Mostrar();
-
+        VictoriaUI.Instancia?.MostrarVictoriaFinal();
         Destroy(gameObject);
     }
 

@@ -916,9 +916,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 183282012}
+  textoTitulo: {fileID: 0}
+  textoEpilogo: {fileID: 0}
   textoTiempoSobrevivido: {fileID: 1309937815}
   textoBajasTotales: {fileID: 2141236698}
   textoNivelAlcanzado: {fileID: 733815555}
+  textoBiomaterialTotal: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnReiniciar: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!114 &183282010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8766,6 +8772,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 453222462}
+  btnReintentar: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!114 &453222460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11460,6 +11469,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 0}
+  btnReintentar: {fileID: 0}
+  btnMenu: {fileID: 0}
+  btnSalir: {fileID: 0}
 --- !u!4 &717470710
 Transform:
   m_ObjectHideFlags: 0
@@ -38510,6 +38522,10 @@ MonoBehaviour:
   barraXP: {fileID: 1649092904}
   indicadorDano: {fileID: 1878616622}
   iconoArma: {fileID: 904208089}
+  textoObjetivoMision: {fileID: 0}
+  bannerTransmision: {fileID: 0}
+  textoTransmisionTitulo: {fileID: 0}
+  textoTransmisionCuerpo: {fileID: 0}
   colorVidaAlta: {r: 0.55, g: 0.8, b: 0.35, a: 1}
   colorVidaMedia: {r: 0.95, g: 0.72, b: 0.2, a: 1}
   colorVidaBaja: {r: 0.85, g: 0.2, b: 0.15, a: 1}

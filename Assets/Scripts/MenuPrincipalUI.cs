@@ -115,6 +115,8 @@ public class MenuPrincipalUI : MonoBehaviour
 
     public void IniciarIncursion()
     {
+        ControladorExperiencia.ResetearProgresoSesion();
+        GestorMejoras.ResetearProgresoSesion();
         Debug.Log("[MenuPrincipal] Desplegando soldado a la zona de combate: " + nombrePrimeraEscena);
         AudioManager.Instancia?.PlayDisparo(0);
         Time.timeScale = 1f;

@@ -34,6 +34,21 @@ public class GuardadoPersistente : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += AlCargarEscena;
+    }
+
+    void OnDisable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= AlCargarEscena;
+    }
+
+    void AlCargarEscena(UnityEngine.SceneManagement.Scene escena, UnityEngine.SceneManagement.LoadSceneMode modo)
+    {
+        AplicarMejorasPermanentes();
+    }
+
     void Start()
     {
         AplicarMejorasPermanentes();

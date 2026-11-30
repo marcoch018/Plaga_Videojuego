@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel2_Colonia.unity
     guid: 1d8b2b9db3ab5c64ea4a409cad06ea4b
+  - enabled: 1
+    path: Assets/Scenes/Nivel3_CamaraReina.unity
+    guid: 05099dde416d9e24ba46551b7874706d
   m_configObjects: {}

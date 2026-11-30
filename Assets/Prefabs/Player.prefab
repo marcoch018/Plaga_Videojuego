@@ -324,12 +324,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67e00c4730dd9c34dbb04d5e5c217d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabProyectil: {fileID: 0}
-  prefabArea: {fileID: 0}
-  armaHolder: {fileID: 0}
-  srArma: {fileID: 0}
-  srJugador: {fileID: 0}
-  sprites: []
+  prefabProyectil: {fileID: 7925613738711729392, guid: e6a677a9e37854b48a7da724fbab4db1, type: 3}
+  prefabArea: {fileID: 8009628789688435918, guid: f08f2bcee79b3a64885052b787adb6c4, type: 3}
+  armaHolder: {fileID: 8682111860592410096}
+  srArma: {fileID: 6455404774404177496}
+  srJugador: {fileID: 8075983675599267927}
+  sprites:
+  - {fileID: 21300000, guid: 29f80102f77f9f941af9af4037e1c4d7, type: 3}
+  - {fileID: 21300000, guid: 202c2037a8894b74da44de3f3b62304d, type: 3}
+  - {fileID: 21300000, guid: b5e2589c763882443a37ccab18e334a6, type: 3}
+  - {fileID: 21300000, guid: e0caa54347d690346ba00cbd80c62108, type: 3}
   nombres:
   - PISTOLA
   - ESCOPETA
