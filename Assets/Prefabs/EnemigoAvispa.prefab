@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7847205149901222847}
   - component: {fileID: 7847205149901222848}
   - component: {fileID: 3767724645615357061}
+  - component: {fileID: 6113430401880963855}
   m_Layer: 0
   m_Name: EnemigoAvispa
   m_TagString: Untagged
@@ -181,6 +182,7 @@ MonoBehaviour:
   tiempoFlash: 0.1
   prefabBiomaterial: {fileID: 886101784000829371, guid: 3dad63dd6ae002a42ae1c17aec85c426, type: 3}
   xpOtorgada: 25
+  influenciaFlocking: 0.25
 --- !u!114 &3767724645615357061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,3 +231,25 @@ MonoBehaviour:
     loop: 0
   clipInicial: Volar
   frameInicialAleatorio: 1
+--- !u!114 &6113430401880963855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9106451816178586556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce017fb915700f4b8c69552dda4798f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grupoId: 1
+  radioVecindad: 5
+  radioSeparacion: 1.6
+  maxVecinos: 8
+  intervaloBusqueda: 0.12
+  pesoSeparacion: 1.5
+  pesoAlineacion: 0.8
+  pesoCohesion: 0.6
+  fuerzaMax: 12
+  factorAlPerseguir: 0.2

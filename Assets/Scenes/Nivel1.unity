@@ -41510,6 +41510,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -4, y: -4}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1671161404 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5728827366044921028, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
+  m_PrefabInstance: {fileID: 1770907098542261288}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1715320064
 GameObject:
   m_ObjectHideFlags: 0
@@ -43038,6 +43043,84 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 8075983675599267927, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
   m_PrefabInstance: {fileID: 1770907098542261288}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2029279255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671161404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 736a04c743923fc4594fe6a501db8529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  umbralMovimiento: 0.2
+--- !u!114 &2029279256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671161404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f06e6e8e844c894181c32a0461a5a01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clips:
+  - nombre: Idle
+    frames:
+    - {fileID: 1728422434, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1434798729, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1386563901, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 1978564735, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 2078241706, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    fps: 6
+    loop: 1
+  - nombre: Caminar
+    frames:
+    - {fileID: -652305359, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1718657157, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -7331212, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 1276505487, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 636075054, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 839730532, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 805376736, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -75667262, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    fps: 12
+    loop: 1
+  - nombre: CaminarArriba
+    frames:
+    - {fileID: 1603914325, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 833777127, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1856359541, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 1885607099, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1327802742, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 2143184426, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -3872354, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 1390366310, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    fps: 12
+    loop: 1
+  - nombre: IdleArriba
+    frames:
+    - {fileID: 912608197, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -376470253, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -783916108, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 191931463, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    fps: 6
+    loop: 1
+  - nombre: Muerte
+    frames:
+    - {fileID: -1877049556, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -2098015744, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 1719567282, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: 872125090, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    - {fileID: -1094767342, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
+    fps: 10
+    loop: 0
+  clipInicial: Idle
+  frameInicialAleatorio: 0
 --- !u!1 &2029488835
 GameObject:
   m_ObjectHideFlags: 0
@@ -43860,6 +43943,10 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8075983675599267927, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1728422434, guid: 3d76b6bc2bfd0ca4bb40ccac38ba1116, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -43867,6 +43954,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1523291151}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5728827366044921028, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2029279256}
+    - targetCorrespondingSourceObject: {fileID: 5728827366044921028, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2029279255}
     - targetCorrespondingSourceObject: {fileID: 6379689514608246806, guid: 8c18eeb7750ba0f47965ecfaf2547765, type: 3}
       insertIndex: -1
       addedObject: {fileID: 655464319}

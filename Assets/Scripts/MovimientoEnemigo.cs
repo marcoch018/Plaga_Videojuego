@@ -43,9 +43,10 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
     float flashTimer;
     float proximoDanoPermitido;
     bool estaMuerto;
+    FlockingAgente flocking;
 
     void Awake()
-    {
+    {       
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
 
@@ -58,6 +59,7 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
 
         wanderAngle = Random.Range(0f, 360f);
         vida = vidaMaxima;
+        flocking = GetComponent<FlockingAgente>();
     }
 
     void Start()
@@ -84,6 +86,13 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
                  ? SeekArrive(goal.position)
                  : Wander()
         };
+        if (flocking != null)
+        {
+            bool persiguiendo = mode == BehaviorMode.Seeking ||
+                (mode == BehaviorMode.Combined &&
+                Vector2.Distance(transform.position, goal.position) <= detectionRadius);
+            acc += flocking.Calcular(velocity, speed, persiguiendo);
+        }
 
         velocity += acc * Time.deltaTime;
         if (velocity.magnitude > speed) velocity = velocity.normalized * speed;
@@ -136,7 +145,9 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
         }
 
         velocity = Vector2.zero;
-        rb.simulated = false;       // sin colisión ni movimiento
+        rb.simulated = false;    
+        var flock = GetComponent<FlockingAgente>();
+        if (flock != null) flock.enabled = false;   // sin colisión ni movimiento
         sr.color = Color.white;     // quita el tinte rojo del golpe
 
         var anim = GetComponent<SpriteAnimador>();
@@ -149,6 +160,8 @@ public class MovimientoEnemigo : MonoBehaviour, IDanable
         {
             Destroy(gameObject);
         }
+
+        
     }
 
     void OnCollisionStay2D(Collision2D col)

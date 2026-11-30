@@ -47,6 +47,9 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
     bool estaMuerta;
     SpriteAnimador animador; 
 
+    FlockingAgente flocking;
+    public float influenciaFlocking = 0.25f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -57,6 +60,7 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
         rb.freezeRotation = true;
         GetComponent<Collider2D>().isTrigger = false;
         vida = vidaMaxima;
+        flocking = GetComponent<FlockingAgente>();
     }
 
     void Start()
@@ -89,6 +93,13 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
 
         if (atacando) ActualizarAtaque(distancia);
         else ActualizarPatrulla();
+
+        if (flocking != null)
+        {
+            velocidad = Vector2.ClampMagnitude(
+                velocidad + flocking.Calcular(velocidad, velocidadPatrulla, atacando) * influenciaFlocking,
+                velocidadPatrulla * 1.25f);
+        }
 
         if (flashTimer > 0f)
         {
@@ -256,7 +267,9 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
         }
 
         velocidad = Vector2.zero;
-        rb.simulated = false;       // sin colisión ni movimiento
+        rb.simulated = false; 
+        var flock = GetComponent<FlockingAgente>();
+        if (flock != null) flock.enabled = false;      // sin colisión ni movimiento
         sr.color = Color.white;     // quita el tinte rojo del golpe
 
         if (animador != null)
@@ -267,7 +280,7 @@ public class MovimientoAvispa : MonoBehaviour, IDanable
         else
         {
             Destroy(gameObject);
-        }
+        }   
     }
 
     void OnCollisionStay2D(Collision2D col)
