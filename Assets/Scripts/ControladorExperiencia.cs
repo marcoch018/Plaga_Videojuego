@@ -95,4 +95,9 @@ public class ControladorExperiencia : MonoBehaviour
         float pct = meta > 0 ? (float)xpActual / meta : 0f;
         HUDManager.Instancia?.SetXP(pct);
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

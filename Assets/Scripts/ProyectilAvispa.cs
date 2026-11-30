@@ -35,7 +35,11 @@ public class ProyectilAvispa : MonoBehaviour
     {
         var vida = otro.GetComponentInParent<VidaJugador>();
         if (vida == null) vida = otro.GetComponentInChildren<VidaJugador>();
-        if (vida == null) return;
+        if (vida == null)
+        {
+            if (!otro.isTrigger && !otro.CompareTag("Enemy")) Destroy(gameObject);
+            return;
+        }
 
         vida.RecibirDano(dano);
         Destroy(gameObject);

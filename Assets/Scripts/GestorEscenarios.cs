@@ -240,4 +240,9 @@ public class GestorEscenarios : MonoBehaviour
         GuardadoPersistente.Instancia?.RegistrarPartida(true);
         VictoriaUI.Instancia?.Mostrar();
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

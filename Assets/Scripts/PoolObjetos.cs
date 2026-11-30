@@ -121,4 +121,9 @@ public class PoolObjetos : MonoBehaviour
             Destroy(obj);
         }
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

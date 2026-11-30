@@ -242,4 +242,9 @@ public class GestorMejoras : MonoBehaviour
                 break;
         }
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

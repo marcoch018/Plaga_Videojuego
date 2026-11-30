@@ -18,4 +18,9 @@ public class GameManager : MonoBehaviour
         juegoTerminado = true;
         GameOverUI.Instancia?.Mostrar();
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

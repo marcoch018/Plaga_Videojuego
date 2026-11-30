@@ -60,4 +60,9 @@ public class MenuPausaUI : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(nombreEscenaMenu);
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

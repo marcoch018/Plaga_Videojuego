@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encuesta GUESS-18 · PLAGA</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f27;--mut:#5b6472;--bd:#d9dde4;--ac:#1d6fe0;--acx:#fff;--ok:#1a8f4b;--wr:#c2410c;--bar:#dfe6f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f131a;--card:#171c26;--tx:#e8ebf1;--mut:#9aa4b5;--bd:#2a3243;--ac:#5aa0ff;--acx:#07111f;--ok:#4cc27f;--wr:#ff9a5c;--bar:#2a3550}}
+:root[data-theme="dark"]{--bg:#0f131a;--card:#171c26;--tx:#e8ebf1;--mut:#9aa4b5;--bd:#2a3243;--ac:#5aa0ff;--acx:#07111f;--ok:#4cc27f;--wr:#ff9a5c;--bar:#2a3550}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2rem 0}h2{font-size:1.1rem;margin:1rem 0 .5rem}
+p.s{color:var(--mut);margin:.2rem 0 1rem}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on,.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.q{font-weight:600;margin-bottom:8px}
+.sc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.sc label{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--bd);border-radius:8px;padding:8px 0;cursor:pointer;font-size:.9rem}
+.sc input{accent-color:var(--ac);margin:0}
+.sc label:has(input:checked){border-color:var(--ac);background:var(--bar)}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:.78rem;margin-top:4px}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.row{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.bar{height:12px;background:var(--bar);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.lo{background:var(--wr)}
+.big{font-size:1.8rem;font-weight:700}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;white-space:nowrap}
+.note{color:var(--mut);font-size:.85rem}.hide{display:none}
+code{word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>Encuesta GUESS-18</h1>
+<p class="s">Escala de satisfacción de la experiencia de juego (Keebler et al., 2020). Tarda 3–5 minutos. Responde pensando en el juego que acabas de probar.</p>
+<div class="tabs"><button id="t1" class="on">Jugador</button><button id="t2">Resultados del grupo</button></div>
+
+<section id="p1">
+  <label class="note" for="juego">Nombre del juego</label>
+  <input type="text" id="juego" value="PLAGA">
+  <div id="qs"></div>
+  <div class="card"><span id="prog" class="note"></span><br><br>
+    <button class="btn p" id="go" disabled>Ver mi resultado</button></div>
+  <div id="res" class="hide"></div>
+</section>
+
+<section id="p2" class="hide">
+  <p class="s">Pega aquí los códigos de resultado de cada jugador (uno por línea, empiezan con G18:). También puedes escribir el nombre antes del código.</p>
+  <textarea id="codes" placeholder="Ana G18:657...&#10;Luis G18:446..."></textarea>
+  <p><button class="btn p" id="calc">Calcular promedios del grupo</button> <button class="btn" id="addme" disabled>Agregar mi resultado</button></p>
+  <div id="gres"></div>
+</section>
+
+<p class="note">Escala 1 = Totalmente en desacuerdo … 7 = Totalmente de acuerdo. Puntuación por subescala = promedio de sus 2 ítems; puntuación total = suma de las 9 subescalas (mínimo 9, máximo 63). Un ítem de Disfrute se invierte. Traducción al español de apoyo, no validada oficialmente.</p>
+</main>
+<script>
+var SUB=["Usabilidad / Jugabilidad","Narrativa","Absorción","Disfrute","Libertad creativa","Audio","Gratificación personal","Conectividad social","Estética visual"];
+var IT=["Los controles del juego me resultan sencillos.","La interfaz del juego es fácil de navegar.",
+"Desde el principio, la historia del juego me cautiva.","Disfruto de la fantasía o la historia que ofrece el juego.",
+"Me siento desconectado del mundo exterior mientras juego.","No me interesa saber lo que ocurre en el mundo real durante el juego.",
+"Creo que el juego es divertido.","Me aburro mientras juego.",
+"Siento que el juego me permite ser imaginativo.","Me siento creativo mientras juego.",
+"Disfruto los efectos de sonido del juego.","Siento que el audio del juego (efectos, música) mejora mi experiencia.",
+"Estoy muy concentrado en mi propio desempeño mientras juego.","Quiero hacerlo lo mejor posible durante el juego.",
+"Siento que el juego favorece la interacción social (por ejemplo, chat) entre jugadores.","Me gusta jugar este juego con otros jugadores.",
+"Disfruto los gráficos del juego.","El juego me parece visualmente atractivo."];
+var REV=7, ans=new Array(18).fill(0), last=null;
+var $=function(i){return document.getElementById(i)};
+
+function build(){
+  var h="";
+  IT.forEach(function(t,i){
+    h+='<div class="card"><div class="q">'+(i+1)+'. '+t+'</div><div class="sc">';
+    for(var v=1;v<=7;v++)h+='<label><input type="radio" name="q'+i+'" value="'+v+'"><span>'+v+'</span></label>';
+    h+='</div><div class="ends"><span>Totalmente en desacuerdo</span><span>Totalmente de acuerdo</span></div></div>';
+  });
+  $("qs").innerHTML=h;
+  $("qs").addEventListener("change",function(e){
+    var n=e.target.name; if(!n)return;
+    ans[+n.slice(1)]=+e.target.value;
+    var d=ans.filter(Boolean).length;
+    $("prog").textContent="Respondidas: "+d+" de 18";
+    $("go").disabled=d<18;
+  });
+  $("prog").textContent="Respondidas: 0 de 18";
+}
+function score(a){
+  var b=a.slice(); b[REV]=8-b[REV];
+  var s=[];for(var k=0;k<9;k++)s.push((b[2*k]+b[2*k+1])/2);
+  return {s:s,t:s.reduce(function(x,y){return x+y},0)};
+}
+function f1(x){return (Math.round(x*100)/100).toFixed(2)}
+function showRes(){
+  var r=score(ans), code="G18:"+ans.join(""); last=code;
+  var h='<div class="card"><h2>Resultado de '+esc($("juego").value||"el juego")+'</h2><div class="big">'+f1(r.t)+' <span class="note">de 63 (punto neutro: 36)</span></div>';
+  r.s.forEach(function(v,k){h+='<div class="row"><span>'+SUB[k]+'</span><div class="bar"><i class="'+(v<4?'lo':'')+'" style="width:'+(v/7*100)+'%"></i></div><b>'+f1(v)+'</b></div>'});
+  h+='<p class="note">Barras naranjas: por debajo del punto neutro (4).</p>';
+  h+='<h2>Tu código</h2><p><code id="cd">'+code+'</code></p><button class="btn p" id="cp">Copiar código</button> <span id="ok" class="note"></span></div>';
+  $("res").innerHTML=h; $("res").classList.remove("hide"); $("addme").disabled=false;
+  $("cp").onclick=function(){var t=last;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("ok").textContent="Copiado."},function(){var r=document.createRange();r.selectNodeContents($("cd"));var s=getSelection();s.removeAllRanges();s.addRange(r);$("ok").textContent="Seleccionado: cópialo con Ctrl+C."})};
+  $("res").scrollIntoView({behavior:"smooth"});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function calc(){
+  var rows=[],bad=0;
+  $("codes").value.split(/\r?\n/).forEach(function(l){
+    if(!l.trim())return; var m=l.match(/G18:([1-7]{18})/);
+    if(!m){bad++;return;}
+    rows.push({n:l.slice(0,l.indexOf("G18:")).trim()||("Jugador "+(rows.length+1)),a:m[1].split("").map(Number)});
+  });
+  if(!rows.length){$("gres").innerHTML='<p class="note">No hay códigos válidos.</p>';return;}
+  var sc=rows.map(function(r){return score(r.a)});
+  var avg=[],sd=[];
+  for(var k=0;k<9;k++){var v=sc.map(function(x){return x.s[k]});avg.push(mean(v));sd.push(std(v))}
+  var tt=sc.map(function(x){return x.t});
+  var h='<div class="card"><h2>Grupo (n = '+rows.length+')</h2><div class="big">'+f1(mean(tt))+' <span class="note">de 63 · DE '+f1(std(tt))+'</span></div>';
+  avg.forEach(function(v,k){h+='<div class="row"><span>'+SUB[k]+'</span><div class="bar"><i class="'+(v<4?'lo':'')+'" style="width:'+(v/7*100)+'%"></i></div><b>'+f1(v)+'</b></div>'});
+  h+='</div><div class="card wrap"><table><tr><th>Jugador</th>';
+  SUB.forEach(function(s,k){h+='<th>S'+(k+1)+'</th>'});h+='<th>Total</th></tr>';
+  rows.forEach(function(r,i){h+='<tr><td>'+esc(r.n)+'</td>';sc[i].s.forEach(function(v){h+='<td>'+f1(v)+'</td>'});h+='<td><b>'+f1(sc[i].t)+'</b></td></tr>'});
+  h+='</table><p class="note">S1…S9 = subescalas en el orden de arriba.</p></div>';
+  if(bad)h+='<p class="note">'+bad+' línea(s) ignorada(s) por formato inválido.</p>';
+  var txt="GUESS-18 · n="+rows.length+" · Total "+f1(mean(tt))+"/63 (DE "+f1(std(tt))+")\n"+SUB.map(function(s,k){return s+": "+f1(avg[k])+" (DE "+f1(sd[k])+")"}).join("\n");
+  h+='<p><button class="btn p" id="cps">Copiar resumen para el informe</button></p><pre class="note" id="sm" style="white-space:pre-wrap">'+esc(txt)+'</pre>';
+  $("gres").innerHTML=h;
+  $("cps").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt)};
+}
+function mean(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function std(a){if(a.length<2)return 0;var m=mean(a);return Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m)},0)/(a.length-1))}
+function tab(n){$("p1").classList.toggle("hide",n!==1);$("p2").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+$("go").onclick=showRes;$("calc").onclick=calc;
+$("addme").onclick=function(){if(last){$("codes").value+=($("codes").value&&!/\n$/.test($("codes").value)?"\n":"")+"Yo "+last;calc()}};
+build();
+</script>
+</body>
+</html>

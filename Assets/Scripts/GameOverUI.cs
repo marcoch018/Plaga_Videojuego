@@ -118,4 +118,9 @@ public class GameOverUI : MonoBehaviour
         Application.Quit();
 #endif
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

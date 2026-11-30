@@ -45,4 +45,9 @@ public class ScreenShake : MonoBehaviour
     {
         trauma = Mathf.Clamp01(trauma + intensidad);
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }

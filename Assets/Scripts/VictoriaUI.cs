@@ -202,4 +202,9 @@ public class VictoriaUI : MonoBehaviour
         Application.Quit();
 #endif
     }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
 }
